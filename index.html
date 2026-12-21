@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoiKoi — A Living Pond for Two</title>
-  <meta name="description" content="Collect, breed, and share a living koi pond on iPhone." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071915'/%3E%3Cpath d='M32 10C44 10 52 19 52 31C52 37 49 42 45 45C46 39 44 33 38 30C33 27 29 22 30 15C30.4 12.2 31 10.6 32 10Z' fill='%23FAF5EE'/%3E%3Ccircle cx='40' cy='19' r='3.5' fill='%23E64A2C'/%3E%3Cpath d='M32 54C20 54 12 45 12 33C12 27 15 22 19 19C18 25 20 31 26 34C31 37 35 42 34 49C33.6 51.8 33 53.4 32 54Z' fill='%23E64A2C'/%3E%3Ccircle cx='24' cy='45' r='3.2' fill='%23FAF5EE'/%3E%3C/svg%3E" />
+  <title>KoiKoi — Living Pond for iOS</title>
+  <meta name="description" content="Collect, breed, and share a living phosphor koi pond on iPhone." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23071915'/%3E%3Cpath d='M32 10C44 10 52 19 52 31C52 37 49 42 45 45C46 39 44 33 38 30C33 27 29 22 30 15C30.4 12.2 31 10.6 32 10Z' fill='%23FAF5EE'/%3E%3Ccircle cx='40' cy='19' r='3.5' fill='%23E64A2C'/%3E%3Cpath d='M32 54C20 54 12 45 12 33C12 27 15 22 19 19C18 25 20 31 26 34C31 37 35 42 34 49C33.6 51.8 33 53.4 32 54Z' fill='%23E64A2C'/%3E%3Ccircle cx='24' cy='45' r='3.2' fill='%23FAF5EE'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --glass: rgba(7, 16, 14, 0.72);
-      --hairline: rgba(162, 224, 194, 0.18);
-      --hairline-hi: rgba(162, 224, 194, 0.38);
-      --ink: #eef8f3;
-      --muted: rgba(220, 240, 230, 0.74);
-      --jade: #5ea87a;
-      --amber: #f5b841;
+      --panel: rgba(6, 13, 11, 0.84);
+      --rule: rgba(196, 228, 210, 0.22);
+      --rule-hi: rgba(196, 228, 210, 0.48);
+      --ink: #eef7f2;
+      --muted: rgba(212, 232, 222, 0.68);
+      --jade: #6bc28c;
+      --amber: #f2b84b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -23,7 +23,7 @@
       overflow: hidden;
       background: #04100d;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
     }
     #pond {
       position: fixed;
@@ -33,175 +33,158 @@
       border: 0;
       display: block;
     }
-    .hud-top {
+
+    /* Architectural Top Strip — Crisp 2px geometry, zero puffy pills */
+    .top-bar {
       position: fixed;
-      top: 22px;
-      left: 24px;
-      right: 24px;
+      top: 18px;
+      left: 18px;
+      right: 18px;
       z-index: 10;
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       pointer-events: none;
     }
-    .brand-card {
+    .plate {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 16px 10px 12px;
-      border-radius: 18px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--hairline);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+    .brand-plate {
+      padding: 8px 14px 8px 9px;
+      gap: 11px;
     }
     .logo-mark {
-      width: 36px;
-      height: 36px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      display: block;
     }
-    .brand-card h1 {
+    .brand-name {
       font-family: "New York", Georgia, serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
+      letter-spacing: 0.01em;
+      line-height: 1;
     }
-    .brand-card p {
-      font-size: 12px;
+    .brand-sub {
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      letter-spacing: 0.02em;
     }
-    .legal-nav {
-      pointer-events: auto;
+
+    .nav-plate a {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--hairline);
-      font-size: 12px;
-    }
-    .legal-nav a {
+      height: 100%;
+      padding: 0 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
       text-decoration: none;
-      transition: color 140ms ease;
+      border-left: 1px solid var(--rule);
+      transition: color 120ms ease, background 120ms ease;
     }
-    .legal-nav a:hover { color: var(--ink); }
+    .nav-plate a:first-child { border-left: none; }
+    .nav-plate a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
 
-    .hud-bottom {
+    /* Architectural Bottom Console — Single flat ruled bar, no pill-in-pill */
+    .bottom-bar {
       position: fixed;
-      bottom: 22px;
-      left: 24px;
-      right: 24px;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
       z-index: 10;
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
       pointer-events: none;
     }
-    .dock {
+    .console {
       pointer-events: auto;
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--hairline);
-      max-width: 100%;
+      align-items: stretch;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      overflow: hidden;
     }
-    select, button {
-      font-family: inherit;
-      font-size: 12px;
+    .console select, .console button {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 7px 12px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--rule);
+      padding: 10px 14px;
       cursor: pointer;
       outline: none;
-      transition: border-color 140ms ease, background 140ms ease;
+      transition: background 120ms ease, color 120ms ease;
     }
-    select:hover, button:hover {
-      border-color: var(--hairline-hi);
-      background: rgba(255, 255, 255, 0.12);
-    }
-    select option { background: #0a1815; color: #eef8f3; }
-    .btn-feed {
-      background: var(--jade);
-      color: #04130b;
-      border-color: transparent;
-      font-weight: 600;
-    }
-    .btn-feed:hover { background: #6ec08d; }
-    .btn-breed {
-      background: var(--amber);
-      color: #191003;
-      border-color: transparent;
-      font-weight: 600;
-    }
-    .btn-breed:hover { background: #ffc857; }
+    .console select { padding-right: 26px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
+    .console select:hover, .console button:hover { background-color: rgba(255,255,255,0.06); }
+    .console select option { background: #071411; color: #eef7f2; text-transform: none; }
+    .console button:last-child { border-right: none; }
+    .btn-feed { color: var(--jade) !important; font-weight: 600; }
+    .btn-breed { color: var(--amber) !important; font-weight: 600; }
 
     @media (max-width: 640px) {
-      .hud-top { top: 14px; left: 14px; right: 14px; flex-direction: column; }
-      .hud-bottom { bottom: 14px; left: 14px; right: 14px; }
-      .dock { border-radius: 18px; }
+      .top-bar { top: 12px; left: 12px; right: 12px; flex-direction: column; align-items: flex-start; }
+      .nav-plate a { padding: 8px 11px; }
+      .bottom-bar { bottom: 12px; left: 12px; right: 12px; }
+      .console select, .console button { padding: 9px 10px; font-size: 10px; }
     }
   </style>
 </head>
 <body>
-  <!-- Fullscreen REAL Phosphor Matrix Pond (2 simple classic koi by default) -->
   <iframe id="pond" src="engine.html?hud=0&embed=1&seed=1042&p.koiSet=classic&p.koiCount=2" title="KoiKoi Living Pond"></iframe>
 
-  <header class="hud-top">
-    <div class="brand-card">
-      <!-- Twin-Koi Yin-Yang Logo Mark -->
+  <header class="top-bar">
+    <div class="plate brand-plate">
       <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KoiKoi logo">
         <rect width="64" height="64" fill="#071B17"/>
-        <circle cx="32" cy="32" r="24" stroke="#5EA87A" stroke-opacity="0.28" stroke-width="1.5"/>
-        <!-- Ivory Kohaku Koi (upper arc) -->
         <path d="M32 10C44 10 52 19 52 31C52 37 49 42 45 45C46 39 44 33 38 30C33 27 29 22 30 15C30.4 12.2 31 10.6 32 10Z" fill="#FAF5EE"/>
         <circle cx="40" cy="19" r="3.6" fill="#E64A2C"/>
-        <circle cx="35.5" cy="14" r="1.2" fill="#071B17"/>
-        <!-- Vermilion Koi (lower arc) -->
         <path d="M32 54C20 54 12 45 12 33C12 27 15 22 19 19C18 25 20 31 26 34C31 37 35 42 34 49C33.6 51.8 33 53.4 32 54Z" fill="#E64A2C"/>
         <circle cx="24" cy="45" r="3.2" fill="#FAF5EE"/>
-        <circle cx="28.5" cy="50" r="1.2" fill="#071B17"/>
       </svg>
       <div>
-        <h1>KoiKoi</h1>
-        <p>Collect, breed, and share a living pond on iOS.</p>
+        <div class="brand-name">KoiKoi</div>
+        <div class="brand-sub">Collect &amp; explore a living pond · iOS</div>
       </div>
     </div>
 
-    <nav class="legal-nav">
+    <nav class="plate nav-plate">
       <a href="privacy.html">Privacy</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
       <a href="support.html#contact">Support</a>
     </nav>
   </header>
 
-  <div class="hud-bottom">
-    <div class="dock">
+  <div class="bottom-bar">
+    <div class="console">
       <select id="sel-theme" aria-label="Pond Theme">
         <option value="jade|7.5">Deep Jade · Morning</option>
-        <option value="emerald|13.0">Emerald Spring · Midday</option>
+        <option value="emerald|13.0">Emerald · Midday</option>
         <option value="sakura|18.0">Sakura Dusk</option>
-        <option value="obsidian|22.4">Obsidian Void · Glow</option>
+        <option value="obsidian|22.4">Obsidian Void</option>
         <option value="aurora|22.8">Aurora Night</option>
         <option value="onsen|8.5">Snowy Onsen</option>
         <option value="coral|17.6">Sunset Reef</option>
@@ -211,14 +194,14 @@
       </select>
 
       <select id="sel-set" aria-label="Koi Style">
-        <option value="classic">Classic Koi (Simple)</option>
+        <option value="classic">Classic Koi</option>
         <option value="showstoppers">Showstoppers</option>
-        <option value="zodiac">Zodiac Hemospectrum</option>
+        <option value="zodiac">Zodiac</option>
         <option value="tarot">Major Arcana</option>
         <option value="craft">Japanese Craft</option>
       </select>
 
-      <button id="btn-feed" class="btn-feed">Feed</button>
+      <button id="btn-feed" class="btn-feed">+ Feed</button>
       <button id="btn-breed" class="btn-breed">Pair &amp; Breed</button>
     </div>
   </div>
@@ -235,16 +218,13 @@
       bridge()?.setWaterTint(tint);
       bridge()?.setTimeOfDay(Number(hour));
     });
-
     document.getElementById('sel-set').addEventListener('change', (e) => {
       bridge()?.setKoiSet(e.target.value);
     });
-
     document.getElementById('btn-feed').addEventListener('click', () => {
       bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
       bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
     });
-
     document.getElementById('btn-breed').addEventListener('click', () => {
       bridge()?.triggerBreed();
     });
