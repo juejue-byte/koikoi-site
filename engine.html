@@ -7213,14 +7213,19 @@ function mount(container, options = {}) {
           }
           if (eg.age >= eg.hatchAt) {
             addRipple(eg.x, eg.y, 0.28, 1.0, 'waterPlop');
-            // Spawn a tiny baby hybrid fry blending Parent A + Parent B!
+            // Spawn a baby hybrid fry: inherits ONE parent's exact pattern + shares BOTH parents' colorways!
+            const patParent = simRng.chance(0.5) ? eg.coatA : eg.coatB;
+            const colBaseParent = simRng.chance(0.5) ? eg.coatA : eg.coatB;
+            const colSecParent = colBaseParent === eg.coatA ? eg.coatB : eg.coatA;
             const hybridCoat = {
-              ...eg.coatA,
-              name: eg.coatA.name + '-fry',
-              label: eg.coatA.label + ' Fry',
-              patch: eg.coatB.patch,
-              patch2: eg.coatB.patch2,
-              finTip: eg.coatB.finTip,
+              ...patParent,
+              name: patParent.name + '-fry',
+              label: patParent.label + ' Fry',
+              body: colBaseParent.body,
+              fin: colBaseParent.fin,
+              patch: colSecParent.patch,
+              patch2: colSecParent.patch2,
+              finTip: colSecParent.finTip,
             };
             const fry = makeKoi(kois.length, hybridCoat, seedMeta.layoutId, simRng, aspect < 0.75 ? 1.18 : 1.0);
             fry.isFry = true;
