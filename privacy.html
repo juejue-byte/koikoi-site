@@ -24,39 +24,40 @@
   <div class="wrap">
     <a class="back" href="index.html">← Back to KoiKoi</a>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 20, 2026 · KoiKoi (iOS)</div>
+    <div class="meta">Effective Date: December 21, 2026 · KoiKoi (iOS)</div>
 
     <div class="card">
       <h2>1. Overview &amp; Zero-Tracking Commitment</h2>
-      <p>KoiKoi is designed as a calm, private sanctuary. We do not sell your personal data, we do not run third-party ad networks, and we do not track you across other apps or websites (<code>NSPrivacyTracking = false</code>).</p>
+      <p>KoiKoi is a cozy pixel-art koi pond built for privacy. We do not sell your personal data, we do not include third-party ad SDKs or analytics trackers, and we do not track you across other apps or websites (<code>NSPrivacyTracking = false</code>).</p>
     </div>
 
     <div class="card">
-      <h2>2. On-Device Data</h2>
-      <p>Your solo pond state, koi collection, discovered KoiDex entries, preferences, and Home Screen widget snapshots are stored locally on your iPhone using Apple's <code>UserDefaults</code> and App Groups (<code>group.com.juejue.koikoi</code>).</p>
+      <h2>2. On-Device Data (Solo Mode &amp; Art Widget)</h2>
+      <p>Solo mode works 100% offline with zero account required. Your local pond state, koi collection, discovered KoiDex entries, preferences, and Pure Minimal Art Frame Home Screen widget snapshot (<code>pond_widget_snapshot.png</code>) are stored on your iPhone using Apple's <code>UserDefaults</code> and App Groups (<code>group.com.juejue.koikoi</code>). KoiKoi does not request or access your Photo Library.</p>
     </div>
 
     <div class="card">
-      <h2>3. Optional Shared Pond Sync</h2>
-      <p>If you choose to pair with a partner or friend via a 6-character Pond Invite Code, KoiKoi uses an anonymous guest identifier (no email address or password required) to sync your shared pond state, koi genetics, eggs, and short floating petal notes through Supabase.</p>
+      <h2>3. Optional Couples Sync (6-Character Share Code)</h2>
+      <p>If you choose to create or join a shared pond using a 6-character Share Code, KoiKoi signs you in with an anonymous Supabase guest identifier (no email address or password required). Only the data needed for App Functionality is synced between you and your partner: pond state, koi genetics, eggs, floating petal notes, co-decorations (lanterns, lotuses, stepping stones, frog), and 1-tap mood status (<code>OtherUserContent</code> and anonymous <code>UserID</code>, not linked to your identity and never used for tracking).</p>
     </div>
 
     <div class="card">
       <h2>4. Purchases &amp; Subscriptions</h2>
-      <p>All In-App Purchases and Shared Pond Pass subscriptions are processed securely by Apple via StoreKit 2. We never receive or store your payment card details. Only anonymous entitlement status is used to unlock Pro features for your pond.</p>
+      <p>All In-App Purchases (Gift Mystery Eggs, non-expiring Sync Pearls) and Shared Pond Pass subscriptions are processed securely by Apple via StoreKit 2. We never receive or store your payment card details. Only anonymous entitlement status (<code>PurchaseHistory</code>, App Functionality only) is used to unlock Pro features for your pond.</p>
     </div>
 
     <div class="card">
-      <h2>5. Deleting Your Data &amp; Managing Subscriptions</h2>
+      <h2>5. Deleting Your Account, Resetting Local Data &amp; Subscriptions</h2>
       <ul>
-        <li>To clear all local app data at any time, open <strong>KoiKoi → Pond → Partner → Reset All Local Data</strong>.</li>
-        <li>Resetting or deleting app data does not automatically cancel an active Apple subscription. Manage or cancel subscriptions anytime in <a href="https://apps.apple.com/account/subscriptions">Apple Account Subscriptions</a>.</li>
+        <li>To permanently delete your anonymous Couples Sync account and synced pond data from our server, open <strong>KoiKoi → Pond → Partner → Delete Account Permanently</strong>.</li>
+        <li>To clear all local device state and widget snapshots at any time, open <strong>KoiKoi → Pond → Partner → Reset All Local Data</strong>.</li>
+        <li>Deleting your account or resetting local data does not automatically cancel an active Apple subscription. Manage or cancel subscriptions anytime in <a href="https://apps.apple.com/account/subscriptions">Apple Account Subscriptions</a>.</li>
       </ul>
     </div>
 
     <div class="card">
       <h2>6. Terms &amp; Contact</h2>
-      <p>By downloading or using KoiKoi, you agree to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard EULA</a>. Questions or data deletion requests? Reach us anytime via our <a href="support.html#contact">Support Contact Form</a>.</p>
+      <p>By downloading or using KoiKoi, you agree to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard EULA</a>. Questions or privacy requests? Reach us anytime via our <a href="support.html#contact">Support Contact Form</a>.</p>
     </div>
   </div>
 </body>

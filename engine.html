@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01 Living Pond — Procedural UI Factory</title>
+  <title>KoiKoi Pond</title>
   <style>
 /* ==========================================================================
-   Procedural UI Factory — Obsidian Studio Design System
+   KoiKoi Pond — Offline Engine Styles
    Zero external assets. Offline-safe font stacks. Crisp 1px hairlines.
    ========================================================================== */
 
@@ -868,1331 +868,23 @@ body.hud-locked .hud-restore-pill {
   }
 }
 
-/* ==========================================================================
-   Gallery Hub (index.html)
-   ========================================================================== */
-body.hub-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 230, 223, 0.055), transparent 70%),
-    var(--bg-void);
-}
-
-.hub-nav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(18px, 4vw, 48px);
-  background: rgba(11, 12, 14, 0.86);
-  border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-}
-
-.hub-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-}
-
-.brand-mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 12px rgba(232, 230, 223, 0.45);
-}
-
-.hub-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-.hub-nav-links a:hover {
-  color: var(--text-primary);
-}
-
-.hub-container {
-  max-width: 1340px;
-  margin: 0 auto;
-  padding: 0 clamp(18px, 4vw, 48px);
-}
-
-.hub-hero {
-  padding: clamp(44px, 7vw, 84px) 0 clamp(32px, 5vw, 56px);
-  border-bottom: 1px solid var(--border-subtle);
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 32px;
-  align-items: end;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin: 0 0 14px;
-}
-
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(38px, 5.4vw, 68px);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  margin: 0 0 16px;
-  color: var(--text-primary);
-}
-
-.hero-subtitle {
-  font-size: 15.5px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 58ch;
-  margin: 0;
-}
-
-.hero-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: all 160ms var(--ease-out);
-  white-space: nowrap;
-}
-.pill-btn:hover {
-  border-color: var(--accent);
-  background: var(--bg-elevated);
-  transform: translateY(-1px);
-}
-.pill-btn.is-solid {
-  background: var(--accent);
-  color: var(--bg-void);
-  border-color: var(--accent);
-  font-weight: 600;
-}
-.pill-btn.is-solid:hover {
-  background: #F4F2EC;
-}
-
-.hero-meta {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-muted);
-  text-align: right;
-}
-
-/* Gallery Grid */
-.gallery-section {
-  padding: 40px 0 60px;
-}
-
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 22px;
-  gap: 16px;
-}
-
-.section-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.piece-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  overflow: hidden;
-  transition: border-color 180ms var(--ease-out), transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
-}
-.piece-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-soft);
-}
-
-.card-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #08090B;
-  border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-
-.card-viewport canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.card-index-chip {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 4;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(11, 12, 14, 0.72);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--card-accent, var(--accent));
-}
-
-.card-status-chip {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 4;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(11, 12, 14, 0.72);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
-}
-
-.card-fallback {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 42%, var(--card-accent-glow, rgba(232, 230, 223, 0.09)), transparent 65%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 22px),
-    #090A0D;
-}
-.card-fallback-glyph {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  letter-spacing: 0.2em;
-  color: var(--card-accent, var(--accent));
-  opacity: 0.85;
-  margin-bottom: 10px;
-}
-.card-fallback-note {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--text-muted);
-}
-
-.card-body {
-  padding: 14px 16px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.card-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.card-title {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 400;
-  margin: 0;
-  letter-spacing: -0.015em;
-}
-
-.card-subtitle {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  line-height: 1.48;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-  overflow: hidden;
-}
-
-.tag-chip {
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-void);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  white-space: nowrap;
-}
-
-.target-line {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
-  margin-top: auto;
-  padding-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.target-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.target-badge {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  color: #C7CAD2;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-}
-
-.card-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.card-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  transition: all 140ms var(--ease-out);
-  white-space: nowrap;
-}
-.card-btn:hover {
-  border-color: var(--card-accent, var(--accent));
-  background: var(--bg-hover);
-}
-.card-btn.is-studio {
-  background: var(--accent);
-  color: var(--bg-void);
-  border-color: var(--accent);
-  font-weight: 600;
-}
-.card-btn.is-studio:hover {
-  background: #F4F2EC;
-}
-
-/* Full-Width Strategic Blueprint Summary Banner */
-.piece-card.is-summary-card {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  align-items: stretch;
-  border-color: rgba(224, 180, 78, 0.28);
-  background:
-    radial-gradient(circle at 85% 15%, rgba(224, 180, 78, 0.08), transparent 55%),
-    var(--bg-surface);
-}
-.piece-card.is-summary-card:hover {
-  border-color: rgba(224, 180, 78, 0.56);
-}
-.summary-visual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: auto;
-  min-height: 220px;
-  border-bottom: none;
-  border-right: 1px solid rgba(224, 180, 78, 0.18);
-  background:
-    radial-gradient(circle at 75% 22%, rgba(224, 180, 78, 0.14), transparent 58%),
-    linear-gradient(180deg, #0D0E12 0%, #090A0D 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 18px 18px;
-  overflow: hidden;
-}
-.summary-swatch-grid {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.summary-swatch-cell {
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
-  padding: 7px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--swatch-color, var(--accent));
-}
-.summary-swatch-cell i {
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--swatch-color, var(--accent));
-  opacity: 0.85;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--swatch-color, var(--accent)) 45%, transparent);
-}
-.summary-body {
-  justify-content: space-between;
-}
-.summary-eyebrow {
-  margin-bottom: 4px;
-  color: #E0B44E;
-  font-size: 9.5px;
-}
-.summary-title {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 400;
-  line-height: 1.18;
-  margin: 0 0 10px;
-}
-.summary-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.summary-list li {
-  padding-top: 7px;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 12px;
-  line-height: 1.42;
-  color: var(--text-secondary);
-}
-.summary-list strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-.summary-cta {
-  width: 100%;
-  margin-top: auto;
-}
-
-/* Bottom Grammar Strip */
-.grammar-strip {
-  margin-bottom: 50px;
-  padding: 20px 22px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) auto;
-  gap: 20px;
-  align-items: center;
-}
-
-.grammar-item h4 {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 5px;
-}
-.grammar-item p {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.hub-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 22px 0 38px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 18px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-.hub-footer span {
-  white-space: nowrap;
-}
-
-/* Modal for Export Command Copy */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(5, 6, 8, 0.72);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-backdrop.is-open {
-  display: flex;
-}
-.modal-card {
-  width: min(560px, 100%);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-soft);
-  padding: 22px;
-}
-.modal-card h3 {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 400;
-  margin: 0 0 8px;
-}
-.modal-card p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin: 0 0 14px;
-}
-.code-block {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.6;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-void);
-  color: var(--text-primary);
-  overflow-x: auto;
-  margin: 0 0 14px;
-}
-
-/* ==========================================================================
-   Blueprint Editorial Reader (blueprint.html)
-   ========================================================================== */
-body.blueprint-body {
-  min-height: 100vh;
-  background: var(--bg-void);
-}
-
-.bp-layout {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 40px clamp(18px, 4vw, 48px) 84px;
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.bp-toc {
-  position: sticky;
-  top: 76px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-.bp-toc-title {
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 8px;
-}
-.bp-toc a {
-  color: var(--text-secondary);
-  padding: 5px 10px;
-  border-left: 1px solid var(--border-subtle);
-  transition: all 140ms var(--ease-out);
-}
-.bp-toc a:hover {
-  color: var(--text-primary);
-  border-left-color: var(--accent);
-}
-
-.bp-article {
-  min-width: 0;
-  max-width: 820px;
-}
-
-.bp-hero {
-  padding-bottom: 30px;
-  margin-bottom: 36px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.bp-hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px;
-}
-
-.bp-lead {
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: #C7CAD2;
-  margin: 0;
-}
-
-.bp-section {
-  margin-bottom: 48px;
-  scroll-margin-top: 76px;
-}
-
-.bp-section h2 {
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  margin: 0 0 12px;
-}
-
-.bp-section h3 {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  margin: 22px 0 8px;
-  color: var(--text-primary);
-}
-
-.bp-section p {
-  color: #B4B8C4;
-  line-height: 1.68;
-  margin: 0 0 14px;
-}
-
-.bp-callout {
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--accent);
-  background: var(--bg-surface);
-  margin: 18px 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #D2D5DD;
-}
-
-.bp-table-wrap {
-  overflow-x: auto;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  margin: 16px 0 20px;
-}
-
-.bp-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-  min-width: 600px;
-}
-
-.bp-table th {
-  text-align: left;
-  padding: 11px 13px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  background: #0E0F12;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.bp-table td {
-  padding: 11px 13px;
-  vertical-align: top;
-  color: #C7CAD2;
-  border-bottom: 1px solid var(--border-subtle);
-  line-height: 1.5;
-}
-.bp-table tr:last-child td {
-  border-bottom: none;
-}
-.bp-table td strong {
-  color: var(--text-primary);
-}
-
-.pipeline-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.pipeline-card {
-  padding: 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-}
-.pipeline-step {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  margin-bottom: 5px;
-}
-.pipeline-card h4 {
-  margin: 0 0 6px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.pipeline-card p {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0;
-}
-.roadmap-card {
-  padding: 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-}
-.roadmap-card .phase {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #E0B44E;
-  margin-bottom: 6px;
-}
-.roadmap-card h4 {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 400;
-  margin: 0 0 10px;
-}
-.roadmap-card ul {
-  margin: 0;
-  padding-left: 16px;
-  color: var(--text-secondary);
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-.roadmap-card li {
-  margin-bottom: 6px;
-}
-
-.bp-pill {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-void);
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-.bp-pill.is-good {
-  color: #7ED49E;
-  border-color: rgba(94, 168, 122, 0.35);
-}
-.bp-pill.is-warn {
-  color: #E0B44E;
-  border-color: rgba(224, 180, 78, 0.35);
-}
-.bp-pill.is-risk {
-  color: #F48C82;
-  border-color: rgba(244, 140, 130, 0.35);
-}
-
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-@media (max-width: 1080px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .piece-card.is-summary-card {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: stretch;
-  }
-  .piece-card.is-summary-card .summary-visual {
-    aspect-ratio: auto;
-    min-height: 220px;
-    border-bottom: none;
-    border-right: 1px solid rgba(224, 180, 78, 0.18);
-  }
-  .grammar-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-  .roadmap-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 860px) {
-  .hub-hero {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-  .hero-actions, .hero-meta, .cta-row {
-    align-items: flex-start;
-    justify-content: flex-start;
-    text-align: left;
-  }
-  .bp-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .bp-toc {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 14px;
-  }
-  .bp-toc-title {
-    width: 100%;
-    margin-bottom: 4px;
-  }
-  .bp-toc a {
-    border-left: none;
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 4px 10px;
-  }
-}
-
-@media (max-width: 640px) {
-  .hub-container {
-    padding: 0 14px;
-  }
-  .hub-hero {
-    padding: 28px 0 22px;
-    gap: 18px;
-  }
-  .hero-title {
-    font-size: 36px;
-    margin-bottom: 10px;
-  }
-  .hero-subtitle {
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
-  .gallery-section {
-    padding: 24px 0 34px;
-  }
-  .section-header {
-    margin-bottom: 14px;
-  }
-  .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .card-viewport,
-  .summary-visual {
-    aspect-ratio: 16 / 9;
-  }
-  .piece-card.is-summary-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .piece-card.is-summary-card .summary-visual {
-    min-height: 0;
-    border-right: none;
-    border-bottom: 1px solid rgba(224, 180, 78, 0.18);
-    padding: 36px 14px 14px;
-  }
-  .card-body {
-    padding: 12px 13px 13px;
-    gap: 7px;
-  }
-  .card-title {
-    font-size: 19px;
-  }
-  .card-subtitle {
-    font-size: 12px;
-    line-height: 1.42;
-    -webkit-line-clamp: 2;
-  }
-  .card-btn {
-    height: 30px;
-    font-size: 10.5px;
-  }
-  .pipeline-grid {
-    grid-template-columns: 1fr;
-  }
-  .grammar-strip {
-    grid-template-columns: 1fr;
-    margin-bottom: 28px;
-    padding: 16px;
-    gap: 14px;
-  }
-  .hub-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 0 28px;
-    gap: 6px;
-    font-size: 10px;
-  }
-  .hub-footer span {
-    white-space: normal;
-    text-wrap: balance;
-  }
-  .hub-nav {
-    gap: 10px;
-    padding: 0 14px;
-  }
-  .hub-brand {
-    white-space: nowrap;
-    font-size: 10.5px;
-    letter-spacing: 0.05em;
-  }
-  .hub-nav-links {
-    gap: 11px;
-    font-size: 10.5px;
-    white-space: nowrap;
-  }
-  .hub-nav-links a[href="#pieces"] {
-    display: none;
-  }
-}
-
-/* Audio Visualizer Drag-and-Drop Affordance */
-.audio-drop-active {
-  outline: 2px dashed var(--accent);
-  outline-offset: -8px;
-  box-shadow:
-    inset 0 0 0 1px rgba(232, 230, 223, 0.24),
-    inset 0 0 36px rgba(232, 230, 223, 0.08);
-}
-
-
-
   </style>
 </head>
 <body>
   <script>
-/* --- shared/catalog.js --- */
-const __shared_catalog = (() => {
-/**
- * Procedural UI Factory — Canonical Piece Catalog (Single Source of Truth)
- *
- * IMPORTANT: Keep the array literal below as STRICT JSON (double-quoted keys
- * and strings, zero trailing commas, zero comments inside the array) so Python
- * scripts (scripts/verify.py, scripts/new-piece.py) can parse it via json.loads().
- */
-const PIECE_CATALOG = [
-  {
-    "id": "01-living-pond",
-    "index": "01",
-    "title": "Living Pond",
-    "subtitle": "Dense phosphor & ASCII koi pond with sunlit shafts, bloom glints, spline koi, lotus blooms, opt-in foley, and seeded determinism.",
-    "tags": [
-      "Phosphor Matrix",
-      "Spline Koi",
-      "Diurnal Bloom"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/01-living-pond.html",
-    "modulePath": "./pieces/01-living-pond.js",
-    "defaultPreset": "morning",
-    "sourceLabel": "living-pond.js",
-    "accent": "#5EA87A",
-    "glyph": "~ o ~",
-    "grammar": "Glyph Matrix"
-  },
-  {
-    "id": "02-gemstones",
-    "index": "02",
-    "title": "Gemstones Lab",
-    "subtitle": "Exact Sutherland–Hodgman facet-plane cutting across 8 specimens, laser scribe guides, tumbling cleaved slabs, caustics, and gem foley.",
-    "tags": [
-      "Exact Clip 3D",
-      "Caustics",
-      "8 Specimens"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/02-gemstones.html",
-    "modulePath": "./pieces/02-gemstones.js",
-    "defaultPreset": "padparadscha",
-    "sourceLabel": "gemstones.js",
-    "accent": "#F48C82",
-    "glyph": "/ \\ <>",
-    "grammar": "Ink-Outlined 3D"
-  },
-  {
-    "id": "03-receipt-pond",
-    "index": "03",
-    "title": "Receipt Pond",
-    "subtitle": "100% ALL-ASCII thermal ledger with 18-segment spline koi, 2D wave refraction, editable items, barcode, hanko seals, and paper foley.",
-    "tags": [
-      "100% ASCII",
-      "Wave Refraction",
-      "Editable Ledger"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/03-receipt-pond.html",
-    "modulePath": "./pieces/03-receipt-pond.js",
-    "defaultPreset": "thermal",
-    "sourceLabel": "receipt-pond.js",
-    "accent": "#D9583B",
-    "glyph": "# ~ =",
-    "grammar": "ALL-ASCII Ledger"
-  },
-  {
-    "id": "04-kintsugi-kiln",
-    "index": "04",
-    "title": "Kintsugi Kiln",
-    "subtitle": "Ink-outlined 3D tea bowl with seamless glazes, strict z-occluded maki-e gold seams, same-bowl shatter physics, and ceramic kiln foley.",
-    "tags": [
-      "Shatter Physics",
-      "Glaze Oxide",
-      "3D Ink"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/04-kintsugi-kiln.html",
-    "modulePath": "./pieces/04-kintsugi-kiln.js",
-    "defaultPreset": "tenmoku",
-    "sourceLabel": "kintsugi-kiln.js",
-    "accent": "#E0B44E",
-    "glyph": "\\_/ + *",
-    "grammar": "Ink-Outlined 3D"
-  },
-  {
-    "id": "05-splat-diorama",
-    "index": "05",
-    "title": "Splat Diorama",
-    "subtitle": "Volumetric 3D RGB Gaussian splat scenes unprojected from procedural depth maps with frustum, slice scan, weather, and quiet foley.",
-    "tags": [
-      "Gaussian Splat",
-      "Depth Map 3D",
-      "Point Cloud"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/05-splat-diorama.html",
-    "modulePath": "./pieces/05-splat-diorama.js",
-    "defaultPreset": "shrine",
-    "sourceLabel": "splat-diorama.js",
-    "accent": "#5CCFE6",
-    "glyph": ": . *",
-    "grammar": "Gaussian Splat 3D"
-  },
-  {
-    "id": "06-chladni-plate",
-    "index": "06",
-    "title": "Chladni Plate",
-    "subtitle": "True 2D Chladni & Bessel eigenmodes driving 16,000 quartz and brass sand grains into nodal mandalas with Lissajous & sine tone.",
-    "tags": [
-      "Cymatics Math",
-      "16k Sand Grains",
-      "Eigenmodes"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/06-chladni-plate.html",
-    "modulePath": "./pieces/06-chladni-plate.js",
-    "defaultPreset": "brassCircle",
-    "sourceLabel": "chladni-plate.js",
-    "accent": "#D8C798",
-    "glyph": "(o) ~ +",
-    "grammar": "Eigenmode Cymatics"
-  },
-  {
-    "id": "07-echo-horizon",
-    "index": "07",
-    "title": "Echo Horizon",
-    "subtitle": "100% ALL-ASCII sound-reflection harbor with harmonic spires, slanted rain, planar lake mirror, and procedural, mic, or local file FFT.",
-    "tags": [
-      "ALL-ASCII",
-      "Music FFT",
-      "Reflection"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/07-echo-horizon.html",
-    "modulePath": "./pieces/07-echo-horizon.js",
-    "defaultPreset": "midnightAmber",
-    "sourceLabel": "echo-horizon.js",
-    "accent": "#F2A65A",
-    "glyph": "| = /",
-    "grammar": "ALL-ASCII Audio"
-  },
-  {
-    "id": "08-harmonic-silk",
-    "index": "08",
-    "title": "Harmonic Silk",
-    "subtitle": "3D-lit volumetric frequency silk ribbons with Kajiya-Kay satin sheen, twin Lissajous filaments, mirror floor, and live zero-DRM FFT.",
-    "tags": [
-      "Music FFT",
-      "3D Ribbons",
-      "Lissajous"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/08-harmonic-silk.html",
-    "modulePath": "./pieces/08-harmonic-silk.js",
-    "defaultPreset": "obsidianPearl",
-    "sourceLabel": "harmonic-silk.js",
-    "accent": "#8EC5FC",
-    "glyph": "~ S ~",
-    "grammar": "Volumetric Spectrum"
-  },
-  {
-    "id": "09-groove-atlas",
-    "index": "09",
-    "title": "Groove Atlas",
-    "subtitle": "High-relief archival vellum 35°-tilted vinyl topography driven by a 5-mood score, opt-in synth, mic, or dropped audio file.",
-    "tags": [
-      "Music FFT",
-      "Engraved Vinyl",
-      "Topography"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/09-groove-atlas.html",
-    "modulePath": "./pieces/09-groove-atlas.js",
-    "defaultPreset": "archivalVermilion",
-    "sourceLabel": "groove-atlas.js",
-    "accent": "#C44A3D",
-    "glyph": "((o)) /",
-    "grammar": "Engraved Waveform"
-  },
-  {
-    "id": "10-gale-loom",
-    "index": "10",
-    "title": "Gale Loom",
-    "subtitle": "High-density 100% ALL-ASCII 240Hz Verlet tearable cloth, lanterns, chimes, stone orbs, wet-flagstone mirror, and wind foley.",
-    "tags": [
-      "Physics ASCII",
-      "Verlet Cloth",
-      "Wind Sim"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/10-gale-loom.html",
-    "modulePath": "./pieces/10-gale-loom.js",
-    "defaultPreset": "indigoCourt",
-    "sourceLabel": "gale-loom.js",
-    "accent": "#E85D75",
-    "glyph": "[=] / ~",
-    "grammar": "ALL-ASCII Cloth Physics"
-  },
-  {
-    "id": "11-rain-yokocho",
-    "index": "11",
-    "title": "Rain Yokocho",
-    "subtitle": "High-density 100% ALL-ASCII lantern alley with smooth misty walker exit, ramen stall, puddle mirror, and rain.",
-    "tags": [
-      "ALL-ASCII",
-      "Reflections",
-      "Atmosphere"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/11-rain-yokocho.html",
-    "modulePath": "./pieces/11-rain-yokocho.js",
-    "defaultPreset": "yokochoAmber",
-    "sourceLabel": "rain-yokocho.js",
-    "accent": "#F5B841",
-    "glyph": "|| (o) _",
-    "grammar": "ALL-ASCII World"
-  },
-  {
-    "id": "12-escapement",
-    "index": "12",
-    "title": "Swiss Escapement",
-    "subtitle": "Openworked Swiss lever escapement with 15-tooth lock–impulse–drop kinematics, Breguet hairspring, Côtes de Genève, and tick–tock foley.",
-    "tags": [
-      "Horology Sim",
-      "Swiss Lever",
-      "Skeleton 2D"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/12-escapement.html",
-    "modulePath": "./pieces/12-escapement.js",
-    "defaultPreset": "genevaSapphire",
-    "sourceLabel": "escapement.js",
-    "accent": "#7AA8E8",
-    "glyph": "(+) o *",
-    "grammar": "Horology Mechanics"
-  },
-  {
-    "id": "13-night-express",
-    "index": "13",
-    "title": "Night Express",
-    "subtitle": "High-density 260×150 100% ALL-ASCII sleeper train window with smooth parallax cities, bridges, rain, tea, and rail-clack foley.",
-    "tags": [
-      "ALL-ASCII",
-      "Parallax",
-      "Atmosphere"
-    ],
-    "targets": [
-      "Web",
-      "iOS WKWebView",
-      "Framer"
-    ],
-    "path": "pieces/13-night-express.html",
-    "modulePath": "./pieces/13-night-express.js",
-    "defaultPreset": "midnightCity",
-    "sourceLabel": "night-express.js",
-    "accent": "#68C7B8",
-    "glyph": "[===] /",
-    "grammar": "ALL-ASCII Transit"
-  }
-];
-
-  return { PIECE_CATALOG };
-})();
-
 /* --- shared/harness.js --- */
 const __shared_harness = (() => {
 /**
- * Procedural UI Factory — Shared Harness & Piece Catalog
- * Zero dependencies. ES module.
+/**
+ * KoiKoi Pond — Embed & Preview Harness
+ * Zero dependencies.
  */
-
-const { PIECE_CATALOG } = __shared_catalog;
-
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function getAccentFor(id) {
-  const entry = PIECE_CATALOG.find((item) => item.id === id);
-  return entry ? entry.accent : '#E8E6DF';
 }
 
 function showToast(toastEl, message) {
@@ -2271,8 +963,11 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
   }
 
   const paramsUrl = new URLSearchParams(window.location.search);
-  const hudLocked = paramsUrl.get('hud') === '0';
-  const embedMode = paramsUrl.get('embed') === '1' || paramsUrl.get('noback') === '1';
+  const embedCfg = (typeof window !== 'undefined' && window.__KOIKOI_EMBED__ && typeof window.__KOIKOI_EMBED__ === 'object')
+    ? window.__KOIKOI_EMBED__
+    : {};
+  const hudLocked = paramsUrl.get('hud') === '0' || embedCfg.hud === 0 || embedCfg.hud === false;
+  const embedMode = paramsUrl.get('embed') === '1' || paramsUrl.get('noback') === '1' || embedCfg.embed === 1 || embedCfg.embed === true;
   let hudHidden = hudLocked;
   let codeOpen = paramsUrl.get('code') === '1';
   let frameMode = paramsUrl.get('frame') === 'iphone' ? 'iphone' : 'desktop';
@@ -2281,23 +976,24 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
   const hasFixedTime = Number.isFinite(parsedTime);
   const fixedTime = hasFixedTime ? parsedTime : undefined;
   let paused = hasFixedTime;
-  const requestedPreset = paramsUrl.get('preset');
+  const requestedPreset = paramsUrl.get('preset') || (typeof embedCfg.preset === 'string' ? embedCfg.preset : null);
   const validRequestedPreset =
     requestedPreset && manifest.presets && Object.prototype.hasOwnProperty.call(manifest.presets, requestedPreset)
       ? requestedPreset
       : null;
   let currentPreset = validRequestedPreset || manifest.defaultPreset || Object.keys(manifest.presets || {})[0] || '';
-  const rawSeed = Number(paramsUrl.get('seed'));
-  let currentSeed = Number.isFinite(rawSeed) && paramsUrl.has('seed') ? Math.floor(rawSeed) : 1042;
+  const rawSeedUrl = Number(paramsUrl.get('seed'));
+  const rawSeedCfg = Number(embedCfg.seed);
+  let currentSeed = (Number.isFinite(rawSeedUrl) && paramsUrl.has('seed'))
+    ? Math.floor(rawSeedUrl)
+    : (Number.isFinite(rawSeedCfg) ? Math.floor(rawSeedCfg) : 1042);
   let codeTab = 'live';
   let rawSourceText = null;
   let rawSourceLoading = false;
 
-  const accent = manifest.accent || getAccentFor(manifest.id);
+  const accent = manifest.accent || '#5EA87A';
   document.documentElement.style.setProperty('--piece-accent', accent);
-  document.title = embedMode
-    ? `${manifest.index || ''} ${manifest.title}`.trim()
-    : `${manifest.index || ''} ${manifest.title} — Procedural UI Factory`.trim();
+  document.title = 'KoiKoi Pond';
   document.body.classList.add('studio-body');
   if (hudHidden) document.body.classList.add('hud-hidden');
   if (hudLocked) document.body.classList.add('hud-locked');
@@ -2317,10 +1013,10 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
       return '../index.html';
     }
   })();
-  const backLink = el('a', 'back-link', '← Factory');
-  backLink.href = backUrl ?? '#gallery';
-  backLink.setAttribute('aria-label', 'Back to Gallery');
-  backLink.title = 'Back to Procedural UI Factory Gallery';
+  const backLink = el('a', 'back-link', '← KoiKoi');
+  backLink.href = backUrl ?? '#pond';
+  backLink.setAttribute('aria-label', 'Back to KoiKoi');
+  backLink.title = 'Back to KoiKoi';
   backLink.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
   });
@@ -2611,6 +1307,15 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
     Object.assign(initialParams, manifest.presets[currentPreset].params);
   }
   const urlParamOverrides = {};
+  for (const [k, rawVal] of Object.entries(embedCfg)) {
+    const def = paramDefMap.get(k);
+    if (!def || isAudioToggleParam(k, def)) continue;
+    const parsed = parseParamValue(def, rawVal);
+    if (parsed.ok) {
+      urlParamOverrides[k] = parsed.value;
+      initialParams[k] = parsed.value;
+    }
+  }
   for (const [k, rawVal] of paramsUrl.entries()) {
     if (!k.startsWith('p.')) continue;
     const paramKey = k.slice(2);
@@ -2884,6 +1589,7 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
     preset: currentPreset,
     params: initialParams,
     hud: !hudHidden,
+    embed: embedMode,
     preview: false,
     fixedTime,
     onStats(stats = {}) {
@@ -3054,13 +1760,13 @@ function bootPiece({ manifest, mount, sourceUrl } = {}) {
   };
 }
 
-  return { bootPiece, PIECE_CATALOG };
+  return { bootPiece };
 })();
 
 /* --- shared/rng.js --- */
 const __shared_rng = (() => {
 /**
- * Procedural UI Factory — Deterministic PRNG, Noise, Easing & Color Utilities
+ * KoiKoi Pond — Deterministic PRNG, Noise, Easing & Color Utilities
  * Zero dependencies. ES module.
  *
  * Note on seed = 0:
@@ -3480,7 +2186,7 @@ function rgba(hex, a = 1) {
 /* --- shared/color.js --- */
 const __shared_color = (() => {
 /**
- * Procedural UI Factory — Zero-GC Packed Color & Palette LUT Utilities
+ * KoiKoi Pond — Zero-GC Packed Color & Palette LUT Utilities
  * Zero dependencies. ES module.
  */
 
@@ -3644,7 +2350,7 @@ function buildPaletteLut(stops, size = 256) {
 /* --- shared/foley.js --- */
 const __shared_foley = (() => {
 /**
- * Procedural UI Factory — Opt-In Procedural Web Audio Foley & Ambient Engine
+ * KoiKoi Pond — Opt-In Procedural Web Audio Foley & Ambient Engine
  * Zero external dependencies. ES module.
  *
  * Strictly muted and inert by default:
@@ -5192,6 +3898,24 @@ function createFoley({ seed = 1042, profile = 'pond', volume = 0.45, onState = n
     buffers = null;
   }
 
+  function suspend() {
+    if (ctx && ctx.state === 'running' && typeof ctx.suspend === 'function') {
+      try {
+        const p = ctx.suspend();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch {}
+    }
+  }
+
+  function resume() {
+    if (ctx && enabled && !destroyed && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      try {
+        const p = ctx.resume();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch {}
+    }
+  }
+
   return {
     setEnabled,
     isEnabled,
@@ -5199,6 +3923,8 @@ function createFoley({ seed = 1042, profile = 'pond', volume = 0.45, onState = n
     setProfile,
     play,
     setAmbient,
+    suspend,
+    resume,
     stopAll,
     destroy,
   };
@@ -5237,29 +3963,29 @@ const ATLAS_SIZE = 16;
 const manifest = {
   id: '01-living-pond',
   index: '01',
-  title: 'Living Pond',
-  subtitle: 'High-density phosphor & ASCII glyph-matrix koi pond with sunlit shafts, bloom glints, spline koi, multi-ring lotus blooms, and strict seeded determinism.',
+  title: 'KoiKoi Pond',
+  subtitle: 'Offline phosphor-matrix koi pond with diurnal lighting, spline koi, lotus blooms, and co-placed decorations.',
   tags: ['Phosphor Matrix', 'Spline Koi', 'Diurnal Bloom'],
-  targets: ['Web', 'iOS WKWebView', 'Framer'],
+  targets: ['iOS WKWebView', 'Web'],
   defaultPreset: 'morning',
-  sourceLabel: 'living-pond.js',
+  sourceLabel: 'pond-engine.html',
   accent: '#5EA87A',
   params: [
     { key: 'timeOfDay', label: 'Time of Day (h)', type: 'range', min: 0, max: 24, step: 0.1, default: 7.5 },
     { key: 'density', label: 'Grid Density', type: 'range', min: 96, max: 256, step: 4, default: 184 },
     { key: 'speed', label: 'Swim Speed', type: 'range', min: 0.25, max: 2.2, step: 0.05, default: 1.0 },
-    { key: 'koiCount', label: 'Koi Count', type: 'range', min: 1, max: 5, step: 1, default: 5 },
+    { key: 'koiCount', label: 'Koi Count', type: 'range', min: 1, max: 6, step: 1, default: 3 },
     {
       key: 'koiSet',
       label: 'Koi Set',
       type: 'select',
       default: 'showstoppers',
       options: [
-        { value: 'showstoppers', label: 'Showstoppers (New)' },
-        { value: 'zodiac', label: 'Zodiac (Hemospectrum)' },
-        { value: 'tarot', label: 'Tarot Arcana' },
+        { value: 'showstoppers', label: 'Showstoppers' },
+        { value: 'zodiac', label: 'Zodiac Hemospectrum' },
+        { value: 'tarot', label: 'Major Arcana Tarot' },
         { value: 'craft', label: 'Japanese Craft & Glass' },
-        { value: 'classic', label: 'Classic Koi (Original)' },
+        { value: 'classic', label: 'Classic Nishikigoi' },
       ],
     },
     {
@@ -5271,12 +3997,15 @@ const manifest = {
         { value: 'auto', label: 'Auto (Seed)' },
         { value: 'emerald', label: 'Emerald Spring' },
         { value: 'jade', label: 'Deep Jade' },
-        { value: 'tea', label: 'Tea Pond' },
+        { value: 'tea', label: 'Autumn Tea' },
+        { value: 'amber', label: 'Autumn Amber' },
         { value: 'moonlit', label: 'Moonlit Teal' },
+        { value: 'teal', label: 'Moonlit Teal' },
         { value: 'sakura', label: 'Sakura Dusk' },
         { value: 'onsen', label: 'Snowy Onsen' },
         { value: 'obsidian', label: 'Obsidian Void' },
         { value: 'coral', label: 'Sunset Reef' },
+        { value: 'reef', label: 'Sunset Reef' },
         { value: 'moss', label: 'Kyoto Moss' },
         { value: 'aurora', label: 'Aurora Night' },
       ],
@@ -5290,6 +4019,7 @@ const manifest = {
         { value: 'matrix', label: 'Phosphor Matrix' },
         { value: 'ascii', label: 'Pure ASCII' },
         { value: 'braille', label: 'Braille High-Res' },
+        { value: 'fluid', label: 'Fluid Silk' },
         { value: 'pixel', label: 'Clean Pixel' },
       ],
     },
@@ -5301,27 +4031,27 @@ const manifest = {
   presets: {
     morning: {
       label: 'Morning Sun',
-      params: { timeOfDay: 7.5, density: 184, speed: 1.0, koiCount: 5, waterTint: 'auto', renderMode: 'matrix', wind: 0.85, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 7.5, density: 184, speed: 1.0, koiCount: 3, waterTint: 'auto', renderMode: 'matrix', wind: 0.85, autoCycle: false, showWillow: true },
     },
     midday: {
       label: 'Midday Emerald',
-      params: { timeOfDay: 13.0, density: 184, speed: 1.05, koiCount: 5, waterTint: 'emerald', renderMode: 'matrix', wind: 0.65, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 13.0, density: 184, speed: 1.05, koiCount: 3, waterTint: 'emerald', renderMode: 'matrix', wind: 0.65, autoCycle: false, showWillow: true },
     },
     dusk: {
       label: 'Dusk Olive',
-      params: { timeOfDay: 18.2, density: 184, speed: 0.9, koiCount: 5, waterTint: 'tea', renderMode: 'matrix', wind: 1.05, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 18.2, density: 184, speed: 0.9, koiCount: 3, waterTint: 'tea', renderMode: 'matrix', wind: 1.05, autoCycle: false, showWillow: true },
     },
     night: {
       label: 'Blue Hour',
-      params: { timeOfDay: 22.4, density: 184, speed: 0.8, koiCount: 5, waterTint: 'moonlit', renderMode: 'matrix', wind: 0.55, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 22.4, density: 184, speed: 0.8, koiCount: 3, waterTint: 'moonlit', renderMode: 'matrix', wind: 0.55, autoCycle: false, showWillow: true },
     },
     ascii: {
       label: 'Pure ASCII',
-      params: { timeOfDay: 8.2, density: 176, speed: 1.0, koiCount: 5, waterTint: 'auto', renderMode: 'ascii', wind: 0.9, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 8.2, density: 176, speed: 1.0, koiCount: 3, waterTint: 'auto', renderMode: 'ascii', wind: 0.9, autoCycle: false, showWillow: true },
     },
     braille: {
       label: 'Braille Res',
-      params: { timeOfDay: 13.4, density: 192, speed: 1.0, koiCount: 5, waterTint: 'jade', renderMode: 'braille', wind: 0.75, autoCycle: false, showWillow: true },
+      params: { timeOfDay: 13.4, density: 192, speed: 1.0, koiCount: 3, waterTint: 'jade', renderMode: 'braille', wind: 0.75, autoCycle: false, showWillow: true },
     },
   },
   actions: [
@@ -5339,10 +4069,11 @@ const L_KOI_SURF = 3;
 const L_RIPPLE = 4;
 const L_PAD = 5;
 const L_LOTUS = 6;
-const L_WILLOW = 7;
-const L_DRAGONFLY = 8;
-const L_GLINT = 9;
-const L_PELLET = 10;
+const L_DECOR = 7;
+const L_WILLOW = 8;
+const L_DRAGONFLY = 9;
+const L_GLINT = 10;
+const L_PELLET = 11;
 
 // Glyph codes for fast typed-array lookup & atlas stamping
 const G_SPACE = 0;
@@ -5596,6 +4327,33 @@ const WATER_TINTS = {
   },
 };
 
+const WATER_TINT_ALIASES = {
+  amber: 'tea',
+  teal: 'moonlit',
+  reef: 'coral',
+};
+
+function normalizeWaterTint(key) {
+  if (!key) return 'auto';
+  const k = String(key).trim().toLowerCase();
+  if (k === 'auto') return 'auto';
+  if (WATER_TINTS[k]) return k;
+  if (WATER_TINT_ALIASES[k] && WATER_TINTS[WATER_TINT_ALIASES[k]]) return WATER_TINT_ALIASES[k];
+  return 'jade';
+}
+
+function normalizeRenderMode(mode) {
+  const m = String(mode || 'matrix').trim().toLowerCase();
+  if (m === 'matrix' || m === 'ascii' || m === 'braille' || m === 'fluid' || m === 'pixel') return m;
+  return 'matrix';
+}
+
+function normalizeKoiCount(val) {
+  if (val === null || val === undefined || (typeof val === 'string' && val.trim() === '')) return 3;
+  const raw = Number(val);
+  return Number.isFinite(raw) ? clamp(Math.round(raw), 1, 6) : 3;
+}
+
 const COLOR_KEYS = [
   'deep', 'mid', 'shallow', 'sunPatch', 'caustic', 'glint', 'ripple',
   'padDark', 'padRim', 'padEdge', 'willowDark', 'willowLit',
@@ -5814,18 +4572,42 @@ const KOI_SETS = {
   ],
   zodiac: [
     makeCustomCoat('aries', 'Aries (Rust)', 'chevron', '#2B0D0E', '#C92A2A', '#FF6B6B', '#FFD8D8', '#4A1517', '#FF6B6B', '#120808', 0.95),
+    makeCustomCoat('taurus', 'Taurus (Bronze)', 'tora', '#281A10', '#A15E28', '#E09F5A', '#F9E5C8', '#442C1A', '#D98E48', '#140C06', 0.95),
     makeCustomCoat('gemini', 'Gemini (Gold)', 'twinStripe', '#1F1B12', '#F5B82E', '#FFF3B0', '#FFFFFF', '#3D341E', '#FFD166', '#12100A', 1.0),
+    makeCustomCoat('cancer', 'Cancer (Candy)', 'dimidius', '#2E1016', '#E03131', '#FFA8A8', '#FFF0F0', '#4D1A24', '#FF8787', '#17080B', 0.96),
+    makeCustomCoat('leo', 'Leo (Olive)', 'sunburst', '#172210', '#66A80F', '#C0EB75', '#F4FCE3', '#2B3D1D', '#94D82D', '#0B1207', 0.98),
     makeCustomCoat('virgo', 'Virgo (Jade)', 'spira', '#0E2420', '#12B886', '#96F2D7', '#E6FCF5', '#173B34', '#63E6BE', '#081714', 0.98),
+    makeCustomCoat('libra', 'Libra (Teal)', 'seigaiha', '#0D2326', '#0CA678', '#66D9E8', '#E3FAFC', '#173A40', '#3BC9DB', '#071417', 0.97),
     makeCustomCoat('scorpio', 'Scorpio (Cerulean)', 'circuit', '#0C1A2B', '#1C7ED6', '#74C0FC', '#E7F5FF', '#142B47', '#4DABF7', '#08121E', 1.0),
+    makeCustomCoat('sagittarius', 'Sagittarius (Indigo)', 'chevron', '#11132E', '#3B5BDB', '#91A7FF', '#EDF2FF', '#1F2352', '#748FFC', '#090A1A', 0.98),
+    makeCustomCoat('capricorn', 'Capricorn (Purple)', 'lunaris', '#1E102B', '#7950F2', '#D0BFFF', '#F3F0FF', '#341B4A', '#B197FC', '#100818', 0.98),
+    makeCustomCoat('aquarius', 'Aquarius (Violet)', 'nebula', '#26102B', '#AE3EC9', '#EEBEFA', '#F8F0FC', '#421B4A', '#DA77F2', '#140817', 1.0),
     makeCustomCoat('pisces', 'Pisces (Fuchsia)', 'seigaiha', '#2B0E24', '#E64980', '#FF9EBB', '#FFF0F6', '#4A183D', '#FAA2C1', '#170814', 1.0),
   ],
   tarot: [
-    // Isaac-inspired dusty parchment, tarnished gold, slate blue & charcoal-ink palettes
+    // Dusty parchment, tarnished gold, slate blue & charcoal-ink Major Arcana (0..XXI)
     makeCustomCoat('the-fool', '0 · The Fool', 'chevron', '#E4DEC8', '#6B8278', '#232128', '#F6F2E4', '#CFC8B0', '#6B8278', '#1A181E', 0.92),
+    makeCustomCoat('the-magician', 'I · The Magician', 'circuit', '#DFD5BE', '#B84A3E', '#D4A84B', '#F7F1E1', '#C8BC9F', '#B84A3E', '#1E1A18', 0.95),
+    makeCustomCoat('high-priestess', 'II · High Priestess', 'lunaris', '#CFD6DF', '#475D7A', '#D9C89E', '#F0F4F8', '#B3BECA', '#6A83A3', '#161C26', 0.95),
+    makeCustomCoat('the-empress', 'III · The Empress', 'sakura', '#E8D9CC', '#C96B7C', '#D8B458', '#FAF2EB', '#D6C0B0', '#C96B7C', '#241B19', 0.96),
+    makeCustomCoat('the-emperor', 'IV · The Emperor', 'tora', '#D9CBB8', '#9E3A33', '#C99B3B', '#F2E7D8', '#C0AF98', '#9E3A33', '#1E1412', 0.95),
+    makeCustomCoat('the-hierophant', 'V · The Hierophant', 'vitrail', '#DED5C1', '#8B6D3B', '#546878', '#F4EEE0', '#C7BCA5', '#B89454', '#1F1B15', 0.94),
     makeCustomCoat('the-lovers', 'VI · The Lovers', 'dimidius', '#E6D6D2', '#C85A6A', '#D9B64E', '#F8ECE8', '#D4B8B4', '#C85A6A', '#232128', 0.95),
+    makeCustomCoat('the-chariot', 'VII · The Chariot', 'twinStripe', '#D5D8DC', '#3E4F66', '#CFA64C', '#EEF0F2', '#B7BDC4', '#CFA64C', '#161A20', 0.95),
+    makeCustomCoat('strength', 'VIII · Strength', 'sunburst', '#E8DCC2', '#C97B36', '#E3B954', '#FAF3E3', '#D4C2A0', '#C97B36', '#211910', 0.97),
+    makeCustomCoat('the-hermit', 'IX · The Hermit', 'lantern', '#32353E', '#E3B652', '#D8D1BE', '#F7EAC8', '#4A4E59', '#E3B652', '#14161A', 0.96),
+    makeCustomCoat('wheel-of-fortune', 'X · Wheel of Fortune', 'spira', '#DFD3B4', '#B88732', '#4C6478', '#F5ECD6', '#C8B894', '#D4A244', '#1F1A12', 0.96),
+    makeCustomCoat('justice', 'XI · Justice', 'dimidius', '#DDD8CE', '#8F3F48', '#C9A858', '#F4F0E8', '#C4BEB2', '#8F3F48', '#1C191A', 0.94),
+    makeCustomCoat('hanged-man', 'XII · The Hanged Man', 'kintsugi', '#353C44', '#C8A252', '#A8B8C4', '#EFE6CF', '#4C5560', '#C8A252', '#16191E', 0.95),
     makeCustomCoat('death-arcana', 'XIII · Death', 'skeletos', '#26242C', '#D8D4DF', '#8E88A8', '#F2EFF7', '#3E3B4A', '#B8B2CC', '#141218', 0.96),
+    makeCustomCoat('temperance', 'XIV · Temperance', 'seigaiha', '#DFE0D8', '#5E8C8A', '#D4A857', '#F4F5EF', '#C5C8BE', '#76A6A4', '#182120', 0.95),
+    makeCustomCoat('the-devil', 'XV · The Devil', 'kitsune', '#2C2226', '#B33B46', '#D49E48', '#F2DDD8', '#45353B', '#B33B46', '#140E10', 0.96),
+    makeCustomCoat('the-tower', 'XVI · The Tower', 'kintsugi', '#292930', '#D4623B', '#E8C468', '#FAF0D4', '#40404A', '#D4623B', '#121216', 0.98),
     makeCustomCoat('the-star', 'XVII · The Star', 'nebula', '#4E678A', '#E2C86B', '#C9BFE0', '#F5EFC4', '#394D69', '#E2C86B', '#1C2433', 0.98),
+    makeCustomCoat('the-moon', 'XVIII · The Moon', 'lunaris', '#2D364D', '#D6CFAF', '#8EA4C8', '#F2EEDB', '#424E6E', '#D6CFAF', '#141824', 0.97),
     makeCustomCoat('the-sun', 'XIX · The Sun', 'sunburst', '#E8DFB8', '#D49A3A', '#B84A4A', '#FFF8DC', '#D4C89A', '#D49A3A', '#231D16', 1.0),
+    makeCustomCoat('judgement', 'XX · Judgement', 'chevron', '#D8D4CC', '#6E5A7A', '#D4AF5A', '#F3EFE8', '#BEB8AE', '#D4AF5A', '#1B1820', 0.95),
+    makeCustomCoat('the-world', 'XXI · The World', 'spira', '#2A3A36', '#D8B862', '#7DB8A6', '#F4ECCF', '#3F5650', '#D8B862', '#121C19', 1.0),
   ],
   craft: [
     makeCustomCoat('seigaiha', 'Seigaiha Wave', 'seigaiha', '#132C4A', '#E0F2FE', '#38BDF8', '#FFFFFF', '#1E436E', '#BAE6FD', '#091524', 0.96),
@@ -5833,6 +4615,11 @@ const KOI_SETS = {
     makeCustomCoat('lantern', 'Yokocho Lantern', 'lantern', '#1A1618', '#FF9F1C', '#FFE66D', '#FFF8D6', '#2E262A', '#FFBF69', '#0B090A', 1.0),
     makeCustomCoat('sakura', 'Sakura Ukiyo', 'sakura', '#301934', '#FFB3C6', '#FFE66D', '#FFF0F5', '#4D2752', '#FFC2D4', '#160B18', 0.96),
     makeCustomCoat('tora', 'Tora Flame', 'tora', '#FB8500', '#14110E', '#FFD166', '#FFF3C4', '#FFB703', '#E63946', '#14110E', 1.0),
+    makeCustomCoat('shibori', 'Indigo Shibori', 'spira', '#182B49', '#E6EEF8', '#7FA6D6', '#FFFFFF', '#26426E', '#C4D9F2', '#0B1424', 0.95),
+    makeCustomCoat('urushi', 'Urushi Lacquer', 'kintsugi', '#2B0F12', '#E2B44B', '#F6D983', '#FFF5D1', '#45191E', '#E2B44B', '#140608', 0.98),
+    makeCustomCoat('origami', 'Origami Crane', 'chevron', '#F7F3EC', '#D64545', '#E8C568', '#FFFFFF', '#E6DFD3', '#D64545', '#1B1918', 0.94),
+    makeCustomCoat('kumiko', 'Kumiko Lattice', 'circuit', '#D8B88C', '#6E4528', '#F2DEC0', '#FFF8EC', '#C49F6E', '#8C5B36', '#24160C', 0.94),
+    makeCustomCoat('bizen', 'Bizen Stoneware', 'dimidius', '#5C4338', '#A86240', '#D9A773', '#F0D8BE', '#755648', '#C47E58', '#1F1612', 0.92),
   ],
   classic: KOI_COATS,
 };
@@ -6273,6 +5060,7 @@ function buildGlyphAtlases() {
 
 function mount(container, options = {}) {
   const isPreview = Boolean(options.preview);
+  const isEmbed = Boolean(options.embed);
   const onStats = typeof options.onStats === 'function' ? options.onStats : null;
   const onCode = typeof options.onCode === 'function' ? options.onCode : null;
   const onParamChange = typeof options.onParamChange === 'function' ? options.onParamChange : null;
@@ -6283,12 +5071,16 @@ function mount(container, options = {}) {
   let seed = Number.isFinite(Number(options.seed)) ? Math.floor(Number(options.seed)) : 1042;
   let presetName = options.preset || manifest.defaultPreset;
   let paused = false;
+  let userPaused = false;
   let dirty = true;
 
   const defaultParams = {};
   for (const p of manifest.params) defaultParams[p.key] = p.default;
   const presetOverrides = (presetName && manifest.presets?.[presetName]?.params) || {};
   const params = { ...defaultParams, ...presetOverrides, ...(options.params || {}) };
+  params.waterTint = normalizeWaterTint(params.waterTint);
+  params.renderMode = normalizeRenderMode(params.renderMode);
+  params.koiCount = normalizeKoiCount(params.koiCount);
   let baseTimeOfDay = Number(params.timeOfDay) || 7.5;
 
   // Opt-in procedural Web Audio foley (strictly muted/inert until user enables Sound)
@@ -6408,6 +5200,10 @@ function mount(container, options = {}) {
 
   // Scene entities
   let kois = [];
+  let hasCustomRoster = false;
+  let persistentEggs = [];
+  let decorations = [];
+  let petalNoteState = null;
   let pads = [];
   let lotuses = [];
   let willowStrands = [];
@@ -6435,15 +5231,143 @@ function mount(container, options = {}) {
   const tmpPt = { x: 0, y: 0, z: 0 };
   const tmpAhead = { x: 0, y: 0, z: 0 };
 
+  const NAMED_COLORS = {
+    albeo: '#FAF6EE', ivory: '#FAF5EE', white: '#FCFBF8', cream: '#F5EDD8', parchment: '#E4DEC8',
+    crimson: '#E64A2C', red: '#D93B3B', rust: '#C92A2A', vermilion: '#E64A2C', maroon: '#801828',
+    tingo: '#E04A32', ember: '#FF5722', coral: '#F06A54', tangelo: '#F76B1C', carota: '#F27D24',
+    orange: '#FB8500', peach: '#FFB085',
+    gold: '#F5B82E', golden: '#F5B82E', goldleaf: '#FFD147', aurum: '#F5C542',
+    ceres: '#E8B84B', amber: '#E8A838', yellow: '#FFD166',
+    bronze: '#A15E28', cocos: '#7A5230', bruna: '#8C5A3C',
+    jade: '#12B886', emerald: '#2B9E68', olive: '#66A80F', lime: '#94D82D',
+    folium: '#3D9A50', moss: '#4E7D3A', muscus: '#5C7F44',
+    teal: '#0CA678', callaina: '#26C6B8', aqua: '#22D3EE', cyan: '#00F5D4',
+    caelus: '#4DA6FF', cerulean: '#1C7ED6', indigo: '#3B5BDB', royal: '#2E47B8',
+    marine: '#1B4F72', slate: '#4E678A', blue: '#2E6FD8', cobalt: '#2554B8',
+    purple: '#7950F2', viola: '#8B5CF6', violet: '#AE3EC9', magenta: '#E03198',
+    fuchsia: '#E64980', floris: '#F472B6', sakura: '#FFB3C6', rose: '#E6678A', pink: '#FF8FB1',
+    obsidian: '#19171E', picea: '#1E2028', charcoal: '#26242C', ink: '#16181A', black: '#14151A',
+    silver: '#D8E2E8', argent: '#D6E0E8', platinum: '#E8F3F7',
+    glass: '#C8EEF8', opal: '#E2D9F3', chroma: '#7CE8FF',
+  };
+
+  function hashSeedStr(str) {
+    const s = String(str ?? '');
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
+  }
+
+  function parseJsonOrValue(input) {
+    if (typeof input === 'string') {
+      try { return JSON.parse(input); } catch { return null; }
+    }
+    return input;
+  }
+
+  function resolveColorRgb(val, fallbackRgb) {
+    if (Array.isArray(val) && val.length >= 3) return [Number(val[0]) || 0, Number(val[1]) || 0, Number(val[2]) || 0];
+    if (typeof val === 'string') {
+      const s = val.trim();
+      if (/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(s)) return hexToRgb(s);
+      const low = s.toLowerCase();
+      if (NAMED_COLORS[low]) return hexToRgb(NAMED_COLORS[low]);
+      for (const [k, hex] of Object.entries(NAMED_COLORS)) {
+        if (low.includes(k)) return hexToRgb(hex);
+      }
+    }
+    return fallbackRgb ? [fallbackRgb[0], fallbackRgb[1], fallbackRgb[2]] : hexToRgb('#FAF5EE');
+  }
+
+  function lookupCoatByKey(setKey, coatKey, name) {
+    const kLow = String(coatKey || '').trim().toLowerCase();
+    const nLow = String(name || '').trim().toLowerCase();
+    const setsToCheck = [];
+    if (setKey && KOI_SETS[setKey]) setsToCheck.push(KOI_SETS[setKey]);
+    for (const list of Object.values(KOI_SETS)) {
+      if (!setsToCheck.includes(list)) setsToCheck.push(list);
+    }
+    for (const list of setsToCheck) {
+      for (const c of list) {
+        if (kLow && (c.name.toLowerCase() === kLow || c.label.toLowerCase() === kLow)) return c;
+      }
+    }
+    for (const list of setsToCheck) {
+      for (const c of list) {
+        if (nLow && (c.name.toLowerCase() === nLow || c.label.toLowerCase() === nLow || c.label.toLowerCase().includes(nLow))) return c;
+      }
+    }
+    return (setKey && KOI_SETS[setKey]?.[0]) || KOI_COATS[0];
+  }
+
+  const VALID_PATTERN_GENES = new Set([
+    'kitsune', 'kintsugi', 'biolume', 'glassChroma', 'skeletos',
+    'chevron', 'twinStripe', 'spira', 'circuit', 'seigaiha',
+    'nebula', 'lunaris', 'sunburst', 'dimidius', 'vitrail',
+    'lantern', 'sakura', 'tora',
+  ]);
+
+  function resolvePatternGene(pattern, fallbackGene) {
+    if (!pattern) return fallbackGene || null;
+    const raw = String(pattern).trim();
+    if (VALID_PATTERN_GENES.has(raw)) return raw;
+    const low = raw.toLowerCase();
+    for (const g of VALID_PATTERN_GENES) {
+      if (g.toLowerCase() === low) return g;
+    }
+    if (low === 'kohaku' || low === 'yamabuki' || low === 'platinum' || low === 'showa' || low === 'sanke' || low === 'tancho') {
+      return null;
+    }
+    return fallbackGene || null;
+  }
+
+  function buildCoatFromRoster(entry) {
+    const baseCoat = lookupCoatByKey(entry.setKey, entry.coatKey, entry.name);
+    const body = entry.baseColor ? resolveColorRgb(entry.baseColor, baseCoat.body) : baseCoat.body;
+    const patch = entry.secondaryColor ? resolveColorRgb(entry.secondaryColor, baseCoat.patch) : baseCoat.patch;
+    const patch2 = baseCoat.patch2 || [
+      clampByte(patch[0] * 0.72 + 72),
+      clampByte(patch[1] * 0.72 + 72),
+      clampByte(patch[2] * 0.72 + 72),
+    ];
+    const fin = [
+      clampByte(body[0] * 0.88 + 18),
+      clampByte(body[1] * 0.88 + 18),
+      clampByte(body[2] * 0.88 + 18),
+    ];
+    const patternGene = resolvePatternGene(entry.pattern, baseCoat.patternGene);
+    return {
+      ...baseCoat,
+      name: String(entry.coatKey || entry.pattern || baseCoat.name || 'custom').toLowerCase(),
+      label: String(entry.name || baseCoat.label || 'Koi'),
+      patternGene,
+      body,
+      patch,
+      patch2,
+      fin,
+      finTip: patch,
+      isReversedVariant: Boolean(entry.isReversedVariant),
+    };
+  }
+
+  function getActiveKoiCount() {
+    if (hasCustomRoster) return kois.length;
+    return Math.min(kois.length, normalizeKoiCount(params.koiCount) + kois.filter((k) => k.isFry).length);
+  }
+
   function effectiveWaterTint() {
-    if (params.waterTint && params.waterTint !== 'auto' && WATER_TINTS[params.waterTint]) {
-      return params.waterTint;
+    const norm = normalizeWaterTint(params.waterTint);
+    if (norm && norm !== 'auto' && WATER_TINTS[norm]) {
+      return norm;
     }
     return seedMeta.waterTint;
   }
 
   function updateSeedRecipe() {
-    const activeKoiCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5) + kois.filter((k) => k.isFry).length);
+    const activeKoiCount = getActiveKoiCount();
     const tintLabel = (WATER_TINTS[effectiveWaterTint()] || WATER_TINTS.emerald).label;
     const bloomCount = lotuses.filter((lt) => lt.kind === 'bloom').length;
     const coatNames = kois.slice(0, activeKoiCount).map((k) => k.coat.label);
@@ -6568,7 +5492,7 @@ function mount(container, options = {}) {
     dirty = true;
   }
 
-  function makeKoi(index, coat, layoutId, rng, portraitBoost) {
+  function makeKoi(index, coat, layoutId, rng, portraitBoost, opts = {}) {
     // Layout-aware sweeping splines so koi weave gracefully around lily gardens
     const mirror = layoutId === 'left-cove';
     const mx = (x) => (mirror ? 1 - x : x);
@@ -6602,15 +5526,18 @@ function mount(container, options = {}) {
     ]);
 
     const spline = buildClosedSpline(raw, 280);
-    const startU = ([0.15, 0.09, 0.04, 0.44, 0.74][index % 5] + rng.range(-0.03, 0.09) + 1) % 1;
+    const startU = ([0.15, 0.09, 0.04, 0.44, 0.74, 0.58][index % 6] + rng.range(-0.03, 0.09) + 1) % 1;
     spline.sample(startU, tmpPt);
     spline.sample((startU + 0.014) % 1, tmpAhead);
     const heading = Math.atan2(tmpAhead.y - tmpPt.y, tmpAhead.x - tmpPt.x);
 
-    // Longer graceful koi (~34–48 cells at 184 cols!)
-    const baseLens = [0.255, 0.228, 0.215, 0.222, 0.198];
-    const len = baseLens[index % 5] * rng.range(0.94, 1.08) * portraitBoost;
-    const width = len * rng.range(0.152, 0.172);
+    const growthProgress = clamp(Number.isFinite(Number(opts.growthProgress)) ? Number(opts.growthProgress) : 1.0, 0, 1);
+    const growthScale = lerp(0.54, 1.0, growthProgress);
+    const baseLens = [0.255, 0.228, 0.215, 0.222, 0.198, 0.212];
+    const baseLen = baseLens[index % 6] * rng.range(0.94, 1.08) * portraitBoost;
+    const baseWidth = baseLen * rng.range(0.152, 0.172);
+    const len = baseLen * growthScale;
+    const width = baseWidth * lerp(0.58, 1.0, growthProgress);
     const segCount = 28;
     const segDist = len / (segCount - 1);
 
@@ -6623,56 +5550,65 @@ function mount(container, options = {}) {
       });
     }
 
-    // Organic coat pattern blotches tailored to traditional koi genetics
+    const patternSeed = Number.isFinite(Number(opts.patternSeed))
+      ? (Math.floor(Number(opts.patternSeed)) >>> 0)
+      : (Math.floor(rng.range(1, 0x7fffffff)) >>> 0);
+    const blotchRng = createRng(patternSeed || 1);
+
+    // Organic coat pattern blotches seeded deterministically by patternSeed
     const blotches = [];
     if (coat.name === 'tancho') {
-      // Iconic crisp crimson forehead disc
       blotches.push({
-        s: rng.range(0.085, 0.125),
-        side: rng.range(-0.06, 0.06),
-        rx: rng.range(0.068, 0.088),
-        ry: rng.range(0.56, 0.70),
+        s: blotchRng.range(0.085, 0.135),
+        side: blotchRng.range(-0.08, 0.08),
+        rx: blotchRng.range(0.068, 0.092),
+        ry: blotchRng.range(0.54, 0.72),
         alt: false,
       });
     } else if (coat.name === 'kohaku') {
-      const bCount = rng.int(2, 4);
+      const bCount = blotchRng.int(2, 4);
       for (let b = 0; b < bCount; b++) {
         blotches.push({
-          s: rng.range(0.10 + b * 0.19, 0.24 + b * 0.19),
-          side: rng.range(-0.28, 0.28),
-          rx: rng.range(0.095, 0.165),
-          ry: rng.range(0.54, 0.88),
-          alt: b === bCount - 1 && rng.chance(0.4),
+          s: blotchRng.range(0.10 + b * 0.19, 0.24 + b * 0.19),
+          side: blotchRng.range(-0.30, 0.30),
+          rx: blotchRng.range(0.095, 0.165),
+          ry: blotchRng.range(0.54, 0.88),
+          alt: b === bCount - 1 && blotchRng.chance(0.4),
         });
       }
     } else if (coat.name === 'showa' || coat.name === 'sanke') {
-      const bCount = rng.int(4, 6);
+      const bCount = blotchRng.int(4, 6);
       for (let b = 0; b < bCount; b++) {
         blotches.push({
-          s: rng.range(0.08 + b * 0.13, 0.20 + b * 0.13),
-          side: rng.range(-0.46, 0.46),
-          rx: rng.range(0.072, 0.135),
-          ry: rng.range(0.44, 0.82),
+          s: blotchRng.range(0.08 + b * 0.13, 0.20 + b * 0.13),
+          side: blotchRng.range(-0.46, 0.46),
+          rx: blotchRng.range(0.072, 0.135),
+          ry: blotchRng.range(0.44, 0.82),
           alt: b % 2 === 1,
         });
       }
     } else {
-      // Yamabuki / Platinum subtle shimmering dorsal saddles
       for (let b = 0; b < 3; b++) {
         blotches.push({
-          s: rng.range(0.16 + b * 0.22, 0.30 + b * 0.21),
-          side: rng.range(-0.18, 0.18),
-          rx: rng.range(0.11, 0.18),
-          ry: rng.range(0.52, 0.78),
+          s: blotchRng.range(0.16 + b * 0.22, 0.30 + b * 0.21),
+          side: blotchRng.range(-0.22, 0.22),
+          rx: blotchRng.range(0.11, 0.18),
+          ry: blotchRng.range(0.52, 0.78),
           alt: b === 1,
         });
       }
     }
 
     return {
-      id: index,
+      id: opts.rosterId ? String(opts.rosterId) : index,
+      rosterId: opts.rosterId ? String(opts.rosterId) : null,
       name: coat.name,
       coat,
+      patternSeed,
+      isReversedVariant: Boolean(opts.isReversedVariant ?? coat.isReversedVariant),
+      growthProgress,
+      baseLen,
+      baseWidth,
       spline,
       u: startU,
       uSpeed: rng.range(0.032, 0.044) * (index % 2 === 0 ? 1 : -1) * (index === 2 ? 0.82 : 1),
@@ -6700,7 +5636,7 @@ function mount(container, options = {}) {
       wpTimer: rng.range(2.5, 6.0),
       glidePhase: rng.range(0, TAU),
       glideFreq: rng.range(0.55, 0.95),
-      isFry: false,
+      isFry: growthProgress < 0.85,
     };
   }
 
@@ -6758,12 +5694,19 @@ function mount(container, options = {}) {
       precomputeBedMaps();
     }
 
-    // 1. Koi school genetics (always build 5 so koiCount slider is instant & deterministic)
+    // 1. Koi school genetics (build 6-koi pool so koiCount 1..6 is instant & deterministic; default 3 active)
     const activeSet = KOI_SETS[params.koiSet] || KOI_SETS.showstoppers;
-    const coatOrder = (params.koiSet === 'classic')
-      ? (isHeroSeed ? [KOI_COATS[0], KOI_COATS[1], KOI_COATS[2], KOI_COATS[3], KOI_COATS[5]] : koiRng.shuffle(KOI_COATS).slice(0, 5))
-      : activeSet.slice(0, 5);
-    // Guarantee bright luminous coat on slot 0 for strong contrast
+    let coatOrder;
+    if (params.koiSet === 'classic') {
+      coatOrder = isHeroSeed
+        ? [KOI_COATS[0], KOI_COATS[1], KOI_COATS[2], KOI_COATS[3], KOI_COATS[5], KOI_COATS[4]]
+        : koiRng.shuffle(KOI_COATS).slice(0, 6);
+    } else {
+      coatOrder = [];
+      for (let i = 0; i < 6; i++) {
+        coatOrder.push(activeSet[i % activeSet.length]);
+      }
+    }
     if (!isHeroSeed && coatOrder[0].name === 'showa') {
       const idxLight = coatOrder.findIndex((c) => c.name === 'kohaku' || c.name === 'yamabuki' || c.name === 'tancho');
       if (idxLight > 0) {
@@ -6775,12 +5718,14 @@ function mount(container, options = {}) {
     const aspect = cssW / cssH;
     const portraitBoost = aspect < 0.75 ? 1.18 : 1.0;
 
-    kois = [];
+    if (!hasCustomRoster) {
+      kois = [];
+      for (let i = 0; i < 6; i++) {
+        kois.push(makeKoi(i, coatOrder[i], seedMeta.layoutId, koiRng, portraitBoost));
+      }
+    }
     eggs = [];
     mating = null;
-    for (let i = 0; i < 5; i++) {
-      kois.push(makeKoi(i, coatOrder[i], seedMeta.layoutId, koiRng, portraitBoost));
-    }
 
     // 2. Lily pads — 4 distinct layout archetypes
     let padAnchors;
@@ -7126,7 +6071,7 @@ function mount(container, options = {}) {
     }
 
     const speedMul = Number(params.speed) || 1.0;
-    const activeKoiCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5) + kois.filter((k) => k.isFry).length);
+    const activeKoiCount = getActiveKoiCount();
     const windAmt = Number(params.wind) || 0.85;
     const aspect = cssW / cssH;
 
@@ -7143,6 +6088,34 @@ function mount(container, options = {}) {
     if (rippleCooldown <= 0) {
       rippleCooldown = 2.2 + simRng.next() * 2.8;
       addRipple(0.14 + simRng.next() * 0.68, 0.14 + simRng.next() * 0.72, 0.09 + simRng.next() * 0.08, 0.52);
+    }
+
+    // Co-placed frog decorations occasionally trigger subtle ripples
+    for (let d = 0; d < decorations.length; d++) {
+      const dec = decorations[d];
+      if (dec.type === 'frog') {
+        dec.nextRipple -= dt;
+        if (dec.nextRipple <= 0) {
+          dec.nextRipple = 3.8 + simRng.next() * 3.4;
+          addRipple(dec.x, dec.y, 0.10, 0.48, false);
+        }
+      }
+    }
+
+    // Floating petal note gentle drift across pond
+    if (petalNoteState) {
+      petalNoteState.x += petalNoteState.vx * dt;
+      petalNoteState.y += petalNoteState.vy * dt + Math.sin(simTime * 0.9 + petalNoteState.phase) * 0.004 * dt;
+      petalNoteState.rot += dt * 0.22;
+      if (petalNoteState.x < 0.12 || petalNoteState.x > 0.88) petalNoteState.vx *= -1;
+      if (petalNoteState.y < 0.14 || petalNoteState.y > 0.86) petalNoteState.vy *= -1;
+      petalNoteState.x = clamp(petalNoteState.x, 0.12, 0.88);
+      petalNoteState.y = clamp(petalNoteState.y, 0.14, 0.86);
+      petalNoteState.nextRipple -= dt;
+      if (petalNoteState.nextRipple <= 0) {
+        petalNoteState.nextRipple = 3.2;
+        addRipple(petalNoteState.x, petalNoteState.y, 0.085, 0.36, false);
+      }
     }
 
     // 2. Update food pellets
@@ -7175,7 +6148,7 @@ function mount(container, options = {}) {
 
       let targetX;
       let targetY;
-      // Advance active mating dance & egg hatching once per frame (on i === 0)
+      // Advance active mating dance & egg hatching once per frame (on k === 0)
       if (k === 0 && mating) {
         mating.age += dt * Math.max(0.75, speedMul);
         const mAge = mating.age;
@@ -7194,7 +6167,8 @@ function mount(container, options = {}) {
             x: mating.cx,
             y: mating.cy,
             age: 0,
-            hatchAt: 3.6,
+            hatchAt: isEmbed ? 3.2 : 3.6,
+            ceremonyOnly: isEmbed,
             coatA: pA ? pA.coat : KOI_COATS[0],
             coatB: pB ? pB.coat : KOI_COATS[1],
             lastPulse: simTime,
@@ -7213,8 +6187,14 @@ function mount(container, options = {}) {
             addRipple(eg.x, eg.y, 0.11, 0.55);
           }
           if (eg.age >= eg.hatchAt) {
+            if (eg.ceremonyOnly || isEmbed) {
+              // In embed=1 mode, Swift PondStore owns egg persistence & hatching; hand off cleanly
+              addRipple(eg.x, eg.y, 0.20, 0.75, false);
+              eggs.splice(e, 1);
+              continue;
+            }
             addRipple(eg.x, eg.y, 0.28, 1.0, 'waterPlop');
-            // Spawn a baby hybrid fry: inherits ONE parent's exact pattern + shares BOTH parents' colorways!
+            // Standalone preview: spawn hybrid fry inheriting 1 parent's pattern + both parents' colors
             const patParent = simRng.chance(0.5) ? eg.coatA : eg.coatB;
             const colBaseParent = simRng.chance(0.5) ? eg.coatA : eg.coatB;
             const colSecParent = colBaseParent === eg.coatA ? eg.coatB : eg.coatA;
@@ -7228,11 +6208,8 @@ function mount(container, options = {}) {
               patch2: colSecParent.patch2,
               finTip: colSecParent.finTip,
             };
-            const fry = makeKoi(kois.length, hybridCoat, seedMeta.layoutId, simRng, aspect < 0.75 ? 1.18 : 1.0);
+            const fry = makeKoi(kois.length, hybridCoat, seedMeta.layoutId, simRng, aspect < 0.75 ? 1.18 : 1.0, { growthProgress: 0.0 });
             fry.isFry = true;
-            fry.len *= 0.54;
-            fry.width *= 0.58;
-            fry.segDist = fry.len / (fry.segCount - 1);
             fry.x = eg.x;
             fry.y = eg.y;
             fry.z = 0.92;
@@ -7242,9 +6219,8 @@ function mount(container, options = {}) {
               fry.spine[s].y = fry.y - Math.sin(fry.heading) * fry.segDist * s * aspect;
               fry.spine[s].z = fry.z;
             }
-            // Keep max 7 fish (replace oldest fry if needed)
             if (kois.length >= 7) {
-              const oldFryIdx = kois.findIndex((k) => k.isFry);
+              const oldFryIdx = kois.findIndex((kf) => kf.isFry);
               if (oldFryIdx >= 0) kois.splice(oldFryIdx, 1);
             }
             kois.push(fry);
@@ -7644,7 +6620,7 @@ function mount(container, options = {}) {
     }
 
     // --- LAYER 1, 2, 3: Soft Underwater Shadows & Silky 28-Segment Koi ---
-    const activeKoiCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5) + kois.filter((k) => k.isFry).length);
+    const activeKoiCount = getActiveKoiCount();
 
     // Precompute travelling swim-wave spine for all active koi
     const koiWavePts = new Array(activeKoiCount);
@@ -7795,17 +6771,25 @@ function mount(container, options = {}) {
             const lat = (dx * node.nx + dy * node.ny) / (rad || 1e-6);
             const nz = Math.sqrt(Math.max(0, 1 - distNorm * distNorm));
 
-            // Base coat + procedural Pocket-Frogs / Themed Set pattern shader
+            // Base coat + per-fish procedural patternSeed shader
             let cr = coat.body[0];
             let cg = coat.body[1];
             let cb = coat.body[2];
             let extraGlow = 0;
             const pg = coat.patternGene;
+            const ps = Number(koi.patternSeed) || 0;
+            const pHash1 = ((Math.sin(ps * 12.9898 + 78.233) * 43758.5453) % 1 + 1) % 1;
+            const pHash2 = ((Math.sin(ps * 93.9898 + 67.345) * 24634.6345) % 1 + 1) % 1;
+            const pHash3 = ((Math.sin(ps * 45.164 + 19.831) * 19283.7465) % 1 + 1) % 1;
+            const pPhase = pHash1 * TAU;
+            const pShiftF = (pHash2 - 0.5) * 0.14;
+            const pShiftL = (pHash3 - 0.5) * 0.24;
+            const pScale = 0.86 + pHash1 * 0.28;
 
             if (!pg) {
               for (let b = 0; b < koi.blotches.length; b++) {
                 const bl = koi.blotches[b];
-                const edgeWob = Math.sin(frac * 26 + lat * 4 + b * 2.1) * 0.14;
+                const edgeWob = Math.sin(frac * 26 + lat * 4 + b * 2.1 + pPhase) * 0.14;
                 const bs = (frac - bl.s) / bl.rx;
                 const bw = (lat - bl.side) / bl.ry;
                 if (bs * bs + bw * bw + edgeWob < 1.0) {
@@ -7815,32 +6799,35 @@ function mount(container, options = {}) {
                 }
               }
             } else if (pg === 'kitsune') {
-              // Crimson fox mask diamond + slanted eye streaks + ember tail
-              const dCrown = Math.abs(frac - 0.16) * 9.0 + Math.abs(lat) * 2.0;
-              const eyeStreak = frac > 0.14 && frac < 0.44 && Math.abs(Math.abs(lat) - (0.28 + Math.sin((frac - 0.14) * 10) * 0.34)) < 0.15;
-              const whisker = (Math.abs(frac - 0.48) < 0.03 || Math.abs(frac - 0.58) < 0.03) && Math.abs(lat) > 0.42;
+              const crownF = 0.16 + pShiftF * 0.35;
+              const dCrown = Math.abs(frac - crownF) * (8.5 * pScale) + Math.abs(lat - pShiftL * 0.25) * 2.0;
+              const eyeStreak = frac > 0.14 && frac < 0.46 && Math.abs(Math.abs(lat) - (0.28 + Math.sin((frac - 0.14) * 10 + pPhase * 0.35) * 0.34)) < 0.15;
+              const wF1 = 0.48 + pShiftF * 0.4;
+              const wF2 = 0.58 + pShiftF * 0.4;
+              const whisker = (Math.abs(frac - wF1) < 0.03 || Math.abs(frac - wF2) < 0.03) && Math.abs(lat) > 0.40;
               if (dCrown < 0.32) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.45; }
-              else if (dCrown < 0.95 || eyeStreak || whisker || frac > 0.72) {
-                const mix = frac > 0.72 ? smoothstep(0.70, 0.90, frac) : 1.0;
+              else if (dCrown < 0.95 || eyeStreak || whisker || frac > (0.72 + pShiftF * 0.4)) {
+                const tailStart = 0.70 + pShiftF * 0.4;
+                const mix = frac > tailStart ? smoothstep(tailStart, tailStart + 0.20, frac) : 1.0;
                 cr = lerp(cr, coat.patch[0], mix); cg = lerp(cg, coat.patch[1], mix); cb = lerp(cb, coat.patch[2], mix);
                 extraGlow = 0.25;
               }
             } else if (pg === 'kintsugi') {
-              // Branching molten gold lightning seams on Raku black ceramic
-              const zig = Math.sin(frac * 19.0) * 0.32 + Math.sin(frac * 43.0) * 0.14;
+              const zig = Math.sin(frac * (18.0 * pScale) + pPhase) * 0.32 + Math.sin(frac * 43.0 + pPhase * 1.7) * 0.14 + pShiftL * 0.45;
               const mainSeam = Math.abs(lat - zig) < 0.11;
-              const branch1 = frac > 0.22 && frac < 0.44 && Math.abs((lat - zig) - (frac - 0.22) * 3.8) < 0.11;
-              const branch2 = frac > 0.52 && frac < 0.74 && Math.abs((lat - zig) + (frac - 0.52) * 3.6) < 0.11;
+              const b1Start = 0.22 + pShiftF * 0.6;
+              const b2Start = 0.52 + pShiftF * 0.6;
+              const branch1 = frac > b1Start && frac < b1Start + 0.22 && Math.abs((lat - zig) - (frac - b1Start) * (3.2 + pHash2 * 1.4)) < 0.11;
+              const branch2 = frac > b2Start && frac < b2Start + 0.22 && Math.abs((lat - zig) + (frac - b2Start) * (3.0 + pHash3 * 1.4)) < 0.11;
               if (mainSeam || branch1 || branch2) {
                 cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2];
                 extraGlow = 0.75;
               }
             } else if (pg === 'biolume') {
-              // Pulsing electric-cyan bioluminescent spine & lateral nodes
-              const pulse = 0.55 + 0.45 * Math.sin(t * 4.5 - frac * 10.0);
-              const spineLine = frac > 0.12 && frac < 0.88 && Math.abs(lat) < 0.12;
-              const nodeWave = Math.sin(frac * 28.0);
-              const latNode = nodeWave > 0.68 && Math.abs(Math.abs(lat) - 0.54) < 0.20;
+              const pulse = 0.55 + 0.45 * Math.sin(t * 4.5 - frac * 10.0 + pPhase);
+              const spineLine = frac > 0.12 && frac < 0.88 && Math.abs(lat - pShiftL * 0.2) < 0.12;
+              const nodeWave = Math.sin(frac * (26.0 * pScale) + pPhase);
+              const latNode = nodeWave > 0.66 && Math.abs(Math.abs(lat) - (0.50 + pShiftL * 0.35)) < 0.20;
               if (spineLine || latNode) {
                 const col = latNode ? coat.patch : coat.patch2;
                 cr = lerp(cr, col[0], 0.5 + 0.5 * pulse);
@@ -7849,10 +6836,9 @@ function mount(container, options = {}) {
                 extraGlow = 0.85 * pulse;
               }
             } else if (pg === 'glassChroma') {
-              // Translucent crystal glass body showing water depths + animated rainbow prism!
-              const rainbow = hslToRgbArr(t * 95 + frac * 260 + lat * 60, 0.94, 0.62);
-              const isRim = distNorm > 0.64;
-              const isCore = Math.abs(lat) < 0.22 && frac > 0.12 && frac < 0.86;
+              const rainbow = hslToRgbArr(t * 95 + frac * (240 * pScale) + lat * 60 + pHash1 * 360, 0.94, 0.62);
+              const isRim = distNorm > (0.62 + pShiftF * 0.35);
+              const isCore = Math.abs(lat - pShiftL * 0.25) < 0.22 && frac > 0.12 && frac < 0.86;
               if (isRim || isCore) {
                 cr = rainbow[0]; cg = rainbow[1]; cb = rainbow[2];
                 extraGlow = 0.85;
@@ -7863,44 +6849,50 @@ function mount(container, options = {}) {
                 extraGlow = 0.20;
               }
             } else if (pg === 'skeletos') {
-              // Anatomical skull crown + glowing jade eye sockets + articulated spine & ribs
-              const skull = Math.hypot((frac - 0.13) * 6.5, lat * 1.4) < 0.72;
-              const socket = Math.hypot((frac - 0.11) * 9.0, Math.abs(lat) - 0.28) < 0.20;
+              const skF = 0.13 + pShiftF * 0.25;
+              const skull = Math.hypot((frac - skF) * 6.5, lat * 1.4) < 0.72;
+              const socket = Math.hypot((frac - (skF - 0.02)) * 9.0, Math.abs(lat) - 0.28) < 0.20;
               const spine = frac > 0.18 && frac < 0.88 && Math.abs(lat) < 0.13;
-              const ribPhase = Math.sin((frac - 0.22) * 38.0);
-              const ribs = frac > 0.22 && frac < 0.76 && ribPhase > 0.58 && Math.abs(lat) < 0.82;
+              const ribPhase = Math.sin((frac - 0.22) * (36.0 * pScale) + pPhase * 0.5);
+              const ribs = frac > 0.22 && frac < 0.76 && ribPhase > 0.56 && Math.abs(lat) < 0.82;
               if (socket) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.9; }
               else if (skull || spine || ribs) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.45; }
             } else if (pg === 'chevron') {
-              const chev = Math.sin((frac * 24.0 - Math.abs(lat) * 2.2));
-              if (chev > 0.32 && frac > 0.10) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.35; }
+              const chev = Math.sin((frac * (23.0 * pScale) - Math.abs(lat - pShiftL * 0.2) * 2.2) + pPhase);
+              if (chev > 0.30 && frac > 0.10) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.35; }
             } else if (pg === 'twinStripe') {
-              if (Math.abs(Math.abs(lat) - 0.38) < 0.17 && frac > 0.08 && frac < 0.90) {
+              const bandOff = 0.36 + pShiftL * 0.25;
+              const wave = Math.sin(frac * 14.0 + pPhase) * 0.08;
+              if (Math.abs(Math.abs(lat + wave) - bandOff) < 0.17 && frac > 0.08 && frac < 0.90) {
                 cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.5;
-              } else if (Math.abs(lat) < 0.09 && frac > 0.14 && frac < 0.82) {
+              } else if (Math.abs(lat + wave * 0.5) < 0.09 && frac > 0.14 && frac < 0.82) {
                 cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.55;
               }
             } else if (pg === 'spira') {
-              const ang = Math.atan2(lat, (frac - 0.42) * 3.0);
-              const radS = Math.hypot((frac - 0.42) * 3.0, lat);
-              if (Math.sin(radS * 12.0 - ang * 2.0) > 0.25) {
+              const cxS = 0.42 + pShiftF;
+              const cyS = pShiftL * 0.45;
+              const ang = Math.atan2(lat - cyS, (frac - cxS) * 3.0) + pPhase * 0.5;
+              const radS = Math.hypot((frac - cxS) * 3.0, lat - cyS);
+              if (Math.sin(radS * (11.5 * pScale) - ang * 2.0) > 0.25) {
                 cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.45;
               }
             } else if (pg === 'circuit') {
-              const trace = Math.abs(lat) < 0.10 || (frac > 0.22 && frac < 0.78 && Math.abs(Math.abs(lat) - 0.52) < 0.11);
-              const pulsePos = ((t * 0.55) % 0.82) + 0.08;
+              const sideLane = 0.48 + pShiftL * 0.35;
+              const trace = Math.abs(lat) < 0.10 || (frac > 0.22 && frac < 0.78 && Math.abs(Math.abs(lat) - sideLane) < 0.11);
+              const pulsePos = (((t * 0.55) + pHash1) % 0.82) + 0.08;
               const isPacket = Math.abs(frac - pulsePos) < 0.055 && Math.abs(lat) < 0.26;
               if (isPacket) { cr = 255; cg = 255; cb = 255; extraGlow = 1.0; }
               else if (trace) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.55; }
             } else if (pg === 'seigaiha') {
-              const uW = (frac * 9.0) % 1.0;
-              const vW = ((lat + 1.0) * 2.5 + (Math.floor(frac * 9.0) % 2) * 0.5) % 1.0;
+              const freqW = 8.5 * pScale;
+              const uW = ((frac * freqW + pHash2) % 1.0 + 1.0) % 1.0;
+              const vW = (((lat + 1.0) * 2.5 + pHash3 + (Math.floor(frac * freqW) % 2) * 0.5) % 1.0 + 1.0) % 1.0;
               const dW = Math.hypot(uW - 0.5, vW - 0.5);
               if (Math.abs(dW - 0.36) < 0.08) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.35; }
               else if (Math.abs(dW - 0.20) < 0.07) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.3; }
             } else if (pg === 'nebula') {
-              const cloud = Math.sin(frac * 10.0 + lat * 2.4 + t * 0.8);
-              const star = Math.sin(frac * 61.0) * Math.cos(lat * 17.0) > 0.84;
+              const cloud = Math.sin(frac * (10.0 * pScale) + lat * 2.4 + t * 0.8 + pPhase);
+              const star = Math.sin(frac * 61.0 + pPhase) * Math.cos(lat * 17.0 + pPhase * 0.7) > 0.82;
               if (star) { cr = 255; cg = 250; cb = 210; extraGlow = 0.95; }
               else if (cloud > 0.15) {
                 const cMix = smoothstep(0.15, 0.85, cloud);
@@ -7908,46 +6900,68 @@ function mount(container, options = {}) {
                 extraGlow = 0.4 * cMix;
               }
             } else if (pg === 'lunaris') {
-              const dMoon = Math.hypot((frac - 0.28) * 5.0, lat * 1.2);
-              const dCut  = Math.hypot((frac - 0.24) * 5.0, (lat - 0.25) * 1.2);
+              const mF = 0.28 + pShiftF * 0.7;
+              const mL = pShiftL * 0.4;
+              const dMoon = Math.hypot((frac - mF) * 5.0, (lat - mL) * 1.2);
+              const dCut  = Math.hypot((frac - (mF - 0.04)) * 5.0, (lat - mL - 0.25) * 1.2);
               if (dMoon < 0.68 && dCut > 0.52) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.75; }
-              else if (Math.abs(Math.sin(frac * 20.0)) > 0.82 && Math.abs(lat) > 0.45) {
+              else if (Math.abs(Math.sin(frac * (20.0 * pScale) + pPhase)) > 0.82 && Math.abs(lat) > 0.45) {
                 cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.35;
               }
             } else if (pg === 'sunburst') {
-              const dSun = Math.hypot((frac - 0.26) * 5.2, lat * 1.3);
-              const ray = Math.cos(Math.atan2(lat, (frac - 0.26) * 4.0) * 8.0) > 0.45;
+              const sF = 0.26 + pShiftF * 0.8;
+              const sL = pShiftL * 0.35;
+              const dSun = Math.hypot((frac - sF) * 5.2, (lat - sL) * 1.3);
+              const ray = Math.cos(Math.atan2(lat - sL, (frac - sF) * 4.0) * 8.0 + pPhase) > 0.45;
               if (dSun < 0.38 || (dSun < 0.85 && ray)) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.75; }
             } else if (pg === 'dimidius') {
-              if (lat > 0.02) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; }
-              else if (Math.abs(lat) <= 0.05) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.5; }
+              const seamL = pShiftL * 0.55 + Math.sin(frac * 10.0 + pPhase) * 0.14;
+              if (lat > seamL + 0.02) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; }
+              else if (Math.abs(lat - seamL) <= 0.06) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.5; }
             } else if (pg === 'vitrail') {
-              const cellX = Math.floor(frac * 8.0);
-              const cellY = Math.floor((lat + 1.0) * 2.0);
-              const fx = (frac * 8.0) % 1.0;
-              const fy = ((lat + 1.0) * 2.0) % 1.0;
+              const cellX = Math.floor(frac * 8.0 + pHash2 * 3.0);
+              const cellY = Math.floor((lat + 1.0) * 2.0 + pHash3 * 2.0);
+              const fx = ((frac * 8.0 + pHash2 * 3.0) % 1.0 + 1.0) % 1.0;
+              const fy = (((lat + 1.0) * 2.0 + pHash3 * 2.0) % 1.0 + 1.0) % 1.0;
               if (fx < 0.14 || fy < 0.14) { cr = 14; cg = 16; cb = 22; }
               else {
-                const jCol = hslToRgbArr(((cellX * 57 + cellY * 113) % 360), 0.90, 0.56);
+                const jCol = hslToRgbArr(((cellX * 57 + cellY * 113 + Math.floor(pHash1 * 360)) % 360), 0.90, 0.56);
                 cr = jCol[0]; cg = jCol[1]; cb = jCol[2]; extraGlow = 0.55;
               }
             } else if (pg === 'lantern') {
-              const band = Math.sin(frac * 26.0);
+              const band = Math.sin(frac * (25.0 * pScale) + pPhase);
               if (band > 0.30 && frac > 0.12 && frac < 0.88) {
                 const hot = band > 0.72;
                 const col = hot ? coat.patch2 : coat.patch;
                 cr = col[0]; cg = col[1]; cb = col[2]; extraGlow = hot ? 0.9 : 0.55;
               }
             } else if (pg === 'sakura') {
-              const b1 = Math.hypot((frac - 0.24) * 5.8, (lat - 0.16) * 1.4);
-              const b2 = Math.hypot((frac - 0.54) * 5.8, (lat + 0.18) * 1.4);
-              const b3 = Math.hypot((frac - 0.78) * 6.4, (lat - 0.08) * 1.5);
+              const b1 = Math.hypot((frac - (0.24 + pShiftF * 0.7)) * 5.8, (lat - (0.16 + pShiftL * 0.6)) * 1.4);
+              const b2 = Math.hypot((frac - (0.54 - pShiftF * 0.6)) * 5.8, (lat + (0.18 - pShiftL * 0.5)) * 1.4);
+              const b3 = Math.hypot((frac - (0.76 + pShiftF * 0.5)) * 6.4, (lat - (0.08 - pShiftL * 0.7)) * 1.5);
               const bd = Math.min(b1, b2, b3);
               if (bd < 0.18) { cr = coat.patch2[0]; cg = coat.patch2[1]; cb = coat.patch2[2]; extraGlow = 0.6; }
               else if (bd < 0.52) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; extraGlow = 0.35; }
             } else if (pg === 'tora') {
-              const stripe = Math.sin(frac * 32.0 + Math.abs(lat) * 1.8);
+              const stripe = Math.sin(frac * (30.0 * pScale) + Math.abs(lat) * 1.8 + pPhase);
               if (stripe > 0.38 && Math.abs(lat) > 0.16) { cr = coat.patch[0]; cg = coat.patch[1]; cb = coat.patch[2]; }
+            }
+
+            // Reversed Tarot shadow/eclipsed shader pass (unmistakable inverted dark-ink + moonlit violet rim)
+            if (koi.isReversedVariant || coat.isReversedVariant) {
+              const invR = 255 - cr;
+              const invG = 255 - cg;
+              const invB = 255 - cb;
+              cr = lerp(invR, 26, 0.42);
+              cg = lerp(invG, 20, 0.46);
+              cb = lerp(invB, 52, 0.28);
+              if (distNorm > 0.56) {
+                const rim = smoothstep(0.56, 0.96, distNorm);
+                cr = lerp(cr, 204, rim * 0.76);
+                cg = lerp(cg, 182, rim * 0.68);
+                cb = lerp(cb, 255, rim * 0.88);
+                extraGlow = Math.max(extraGlow, rim * 0.88);
+              }
             }
 
             // Cylindrical directional sunlight shading + dorsal ridge sheen
@@ -8068,7 +7082,7 @@ function mount(container, options = {}) {
       }
     }
 
-    // --- LAYER 10b: Glowing Pearlescent Koi Eggs (from Pair & Breed) ---
+    // --- LAYER 10b: Glowing Pearlescent Koi Eggs (Ceremony + Persistent Swift Eggs) ---
     for (let e = 0; e < eggs.length; e++) {
       const eg = eggs[e];
       const pulse = 0.65 + 0.35 * Math.sin(t * 6.5);
@@ -8085,6 +7099,45 @@ function mount(container, options = {}) {
             plotCell(idx, 2.35, L_PELLET, 255, 248, 220, G_FULL, 255, 214, 150, 1.0, 0.95 * pulse);
           } else {
             blendCell(idx, 2.30, L_PELLET, 255, 194, 214, (1 - d / 2.5) * 0.72 * pulse, G_HEAVY, 0.65 * pulse);
+          }
+        }
+      }
+    }
+
+    // Persistent co-hatch & mystery eggs from KoiBridge.setEggs(...)
+    for (let e = 0; e < persistentEggs.length; e++) {
+      const eg = persistentEggs[e];
+      const bobY = Math.sin(t * 2.2 + eg.phase) * 0.005;
+      const prog = clamp(Number(eg.progress) || 0, 0, 1);
+      const pulseFreq = 3.2 + prog * 4.5 + (eg.coTapped ? 1.8 : 0);
+      const pulse = 0.68 + 0.32 * Math.sin(t * pulseFreq + eg.phase);
+      const ci = Math.floor(eg.x * cols);
+      const cj = Math.floor((eg.y + bobY) * rows);
+      const coreCol = eg.baseRgb || [255, 246, 222];
+      const auraCol = eg.isMystery
+        ? hslToRgbArr((t * 110 + e * 75) % 360, 0.88, 0.68)
+        : (eg.coTapped ? [255, 148, 186] : (eg.secRgb || [255, 206, 158]));
+      const maxRad = eg.isMystery || eg.coTapped ? 3.2 : 2.5;
+      const rInt = Math.ceil(maxRad);
+      for (let dj = -rInt; dj <= rInt; dj++) {
+        for (let di = -rInt; di <= rInt; di++) {
+          const xI = ci + di, yJ = cj + dj;
+          if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
+          const d = Math.hypot(di, dj);
+          if (d > maxRad) continue;
+          const idx = yJ * cols + xI;
+          if (d < 1.15) {
+            const isRibbon = eg.isMystery && (di === 0 || dj === 0);
+            const r = isRibbon ? 255 : lerp(coreCol[0], 255, 0.35);
+            const g = isRibbon ? 228 : lerp(coreCol[1], 252, 0.35);
+            const b = isRibbon ? 130 : lerp(coreCol[2], 236, 0.35);
+            plotCell(idx, 2.42, L_PELLET, r, g, b, isRibbon ? G_PLUS : G_FULL, coreCol[0], coreCol[1], coreCol[2], 1.0, (0.85 + prog * 0.3) * pulse);
+          } else if (eg.coTapped && Math.abs(d - 2.3) < 0.55) {
+            // Dual-heart / co-tap rose-gold harmonic ring
+            blendCell(idx, 2.38, L_PELLET, 255, 162, 196, 0.78 * pulse, G_STAR, 0.82 * pulse);
+          } else {
+            const falloff = 1 - d / (maxRad + 0.15);
+            blendCell(idx, 2.34, L_PELLET, auraCol[0], auraCol[1], auraCol[2], falloff * (eg.isMystery ? 0.82 : 0.64) * pulse, eg.isMystery ? G_STAR : G_HEAVY, 0.72 * pulse * falloff);
           }
         }
       }
@@ -8302,7 +7355,210 @@ function mount(container, options = {}) {
       }
     }
 
-    // --- LAYER 7: Clustered Hanging Weeping Willow Fronds ---
+    // --- LAYER 7 (L_DECOR): Co-Placed Pond Decorations & Floating Petal Note ---
+    if (decorations.length > 0) {
+      const hour = ((Number(params.timeOfDay) % 24) + 24) % 24;
+      const nightFactor = (hour >= 17.0 || hour < 6.5)
+        ? (hour >= 17.0 ? smoothstep(17.0, 20.5, hour) : smoothstep(6.5, 4.5, hour))
+        : 0.18;
+
+      for (let dIdx = 0; dIdx < decorations.length; dIdx++) {
+        const dec = decorations[dIdx];
+        const cx = Math.floor(dec.x * cols);
+        const cy = Math.floor(dec.y * rows);
+        const zDec = 4.15 + dIdx * 0.02;
+
+        if (dec.type === 'lantern') {
+          // Stone toro lantern with warm flickering amber glow (intensifies at Dusk / Blue Hour)
+          const flicker = 0.86 + 0.14 * Math.sin(t * 7.2 + dec.phase) * Math.cos(t * 3.1 + dec.phase * 0.7);
+          const glowAmt = lerp(0.45, 1.35, nightFactor) * flicker;
+          stampSoftShadow(dec.x - sdx * 0.012, dec.y + 0.014, 0.036, zDec - 0.4, 0.36, aspect);
+
+          // Warm amber water-surface lantern halo
+          const haloR = Math.round(lerp(5, 9, nightFactor));
+          for (let dj = -haloR; dj <= haloR; dj++) {
+            for (let di = -haloR; di <= haloR; di++) {
+              const xI = cx + di, yJ = cy + dj;
+              if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
+              const dist = Math.hypot(di, dj);
+              if (dist > haloR || dist < 1.5) continue;
+              const fall = Math.pow(1 - dist / haloR, 1.8) * (0.28 + 0.42 * nightFactor) * flicker;
+              blendCell(yJ * cols + xI, zDec - 0.15, L_DECOR, 255, 182, 82, fall, -1, fall * 0.9);
+            }
+          }
+
+          // Pixel-art stone toro silhouette (pedestal, glowing firebox, eaves roof)
+          for (let dj = -3; dj <= 3; dj++) {
+            for (let di = -2; di <= 2; di++) {
+              const xI = cx + di, yJ = cy + dj;
+              if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
+              const idx = yJ * cols + xI;
+              if (dj === -3 && Math.abs(di) <= 1) {
+                plotCell(idx, zDec + 0.22, L_DECOR, 146, 154, 148, G_HEAVY, 96, 104, 100, 0.9, 0.06);
+              } else if (dj === -2) {
+                plotCell(idx, zDec + 0.20, L_DECOR, 132, 140, 136, G_FULL, 88, 96, 92, 0.88, 0.05);
+              } else if (dj === -1 || dj === 0) {
+                if (Math.abs(di) <= 1) {
+                  // Glowing amber paper firebox
+                  const r = clampByte(255 * flicker);
+                  const g = clampByte(lerp(178, 224, nightFactor) * flicker);
+                  const b = clampByte(lerp(82, 132, nightFactor) * flicker);
+                  plotCell(idx, zDec + 0.26, L_DECOR, r, g, b, G_FULL, 255, 152, 54, 1.0, glowAmt);
+                }
+              } else if (dj === 1 && Math.abs(di) <= 1) {
+                plotCell(idx, zDec + 0.16, L_DECOR, 114, 122, 118, G_HEAVY, 78, 86, 82, 0.84, 0.04);
+              } else if (dj === 2 && Math.abs(di) <= 1) {
+                plotCell(idx, zDec + 0.14, L_DECOR, 102, 114, 102, G_MED, 68, 78, 72, 0.80, 0.02);
+              } else if (dj === 3 && Math.abs(di) <= 2) {
+                plotCell(idx, zDec + 0.10, L_DECOR, 92, 108, 92, G_HEAVY, 60, 72, 64, 0.78, 0);
+              }
+            }
+          }
+        } else if (dec.type === 'lotus') {
+          // Co-placed blooming lotus pad + blossom
+          const bob = Math.sin(t * 1.4 + dec.phase) * 0.004;
+          const padR = 0.046;
+          const minI = Math.max(0, Math.floor((dec.x - padR * 1.2) * cols));
+          const maxI = Math.min(cols - 1, Math.ceil((dec.x + padR * 1.2) * cols));
+          const minJ = Math.max(0, Math.floor((dec.y + bob - padR * aspect * 1.2) * rows));
+          const maxJ = Math.min(rows - 1, Math.ceil((dec.y + bob + padR * aspect * 1.2) * rows));
+          const lpDec = LOTUS_PALETTES.blush;
+          for (let j = minJ; j <= maxJ; j++) {
+            const py = (j + 0.5) * invRows;
+            for (let i = minI; i <= maxI; i++) {
+              const px = (i + 0.5) * invCols;
+              const dx = px - dec.x;
+              const dy = (py - (dec.y + bob)) / aspect;
+              const dist = Math.hypot(dx, dy);
+              if (dist > padR) continue;
+              const ang = Math.atan2(dy, dx) + dec.phase;
+              const rf = dist / padR;
+              const idx = j * cols + i;
+              if (rf < 0.52) {
+                const petalEnv = 0.24 + 0.28 * Math.abs(Math.cos(ang * 4.0));
+                if (rf < 0.14) {
+                  plotCell(idx, zDec + 0.30, L_DECOR, lpDec.stamen[0], lpDec.stamen[1], lpDec.stamen[2], G_FULL, 220, 185, 65, 1.0, 0.85);
+                } else if (rf < petalEnv) {
+                  const ptMix = clamp((rf - 0.14) / (petalEnv - 0.14 || 0.1), 0, 1);
+                  const pr = lerp(lpDec.mid[0], lpDec.tip[0], ptMix);
+                  const pgC = lerp(lpDec.mid[1], lpDec.tip[1], ptMix);
+                  const pb = lerp(lpDec.mid[2], lpDec.tip[2], ptMix);
+                  plotCell(idx, zDec + 0.24, L_DECOR, pr, pgC, pb, G_FULL, pr * 0.85, pgC * 0.82, pb * 0.85, 0.96, 0.48 * ptMix);
+                } else {
+                  plotCell(idx, zDec + 0.08, L_DECOR, pal.padRim[0], pal.padRim[1], pal.padRim[2], G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.88, 0.04);
+                }
+              } else {
+                const angDiff = Math.abs(wrapAngle(ang - 0.6));
+                if (angDiff < 0.22) continue;
+                const lr = lerp(pal.padDark[0], pal.padRim[0], rf);
+                const lg = lerp(pal.padDark[1], pal.padRim[1], rf);
+                const lb = lerp(pal.padDark[2], pal.padRim[2], rf);
+                plotCell(idx, zDec + 0.05, L_DECOR, lr, lg, lb, G_HEAVY, lr * 0.78, lg * 0.78, lb * 0.78, 0.84, 0.02);
+              }
+            }
+          }
+        } else if (dec.type === 'stone') {
+          // Cluster of 3 mossy stepping stones
+          const stones = [
+            { ox: 0, oy: 0, rx: 0.032, ry: 0.024 },
+            { ox: 0.030, oy: -0.016, rx: 0.021, ry: 0.017 },
+            { ox: -0.026, oy: 0.018, rx: 0.018, ry: 0.014 },
+          ];
+          for (let si = 0; si < stones.length; si++) {
+            const st = stones[si];
+            const sxC = dec.x + st.ox;
+            const syC = dec.y + st.oy * aspect;
+            stampSoftShadow(sxC - sdx * 0.01, syC + 0.008, st.rx * 1.12, zDec - 0.35, 0.34, aspect);
+            const minI = Math.max(0, Math.floor((sxC - st.rx * 1.15) * cols));
+            const maxI = Math.min(cols - 1, Math.ceil((sxC + st.rx * 1.15) * cols));
+            const minJ = Math.max(0, Math.floor((syC - st.ry * aspect * 1.15) * rows));
+            const maxJ = Math.min(rows - 1, Math.ceil((syC + st.ry * aspect * 1.15) * rows));
+            for (let j = minJ; j <= maxJ; j++) {
+              const py = (j + 0.5) * invRows;
+              for (let i = minI; i <= maxI; i++) {
+                const px = (i + 0.5) * invCols;
+                const nx = (px - sxC) / st.rx;
+                const ny = ((py - syC) / aspect) / st.ry;
+                const d2 = nx * nx + ny * ny;
+                if (d2 > 1.0) continue;
+                const idx = j * cols + i;
+                const lit = clamp(0.55 - ny * 0.28 + nx * 0.18, 0.25, 1.0);
+                const isMoss = ny < -0.25 && Math.sin(nx * 5.0 + dec.phase + si) > 0.2;
+                const r = isMoss ? lerp(54, 98, lit) : lerp(78, 138, lit);
+                const g = isMoss ? lerp(98, 154, lit) : lerp(84, 142, lit);
+                const b = isMoss ? lerp(58, 92, lit) : lerp(82, 134, lit);
+                plotCell(idx, zDec + 0.12 - si * 0.02, L_DECOR, r, g, b, d2 < 0.65 ? G_FULL : G_HEAVY, r * 0.78, g * 0.78, b * 0.78, 0.88, 0.03);
+              }
+            }
+          }
+        } else if (dec.type === 'frog') {
+          // Cute pixel-style sitting frog on a small lily pad
+          const bob = Math.sin(t * 2.0 + dec.phase) * 0.003;
+          const fyC = Math.floor((dec.y + bob) * rows);
+          // Small lily pad seat
+          for (let dj = -3; dj <= 3; dj++) {
+            for (let di = -4; di <= 4; di++) {
+              const xI = cx + di, yJ = fyC + dj;
+              if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
+              if ((di * di) / 16 + (dj * dj) / 9 > 1.0) continue;
+              plotCell(yJ * cols + xI, zDec + 0.04, L_DECOR, pal.padRim[0], pal.padRim[1], pal.padRim[2], G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.86, 0.03);
+            }
+          }
+          // Cute green frog body, cream belly, bright eyes & rosy cheeks
+          const frogPixels = [
+            [-1, -2, 118, 206, 98], [1, -2, 118, 206, 98], // eye bumps
+            [-1, -1, 245, 255, 240], [0, -1, 104, 196, 86], [1, -1, 245, 255, 240], // eyes + brow
+            [-2, 0, 244, 152, 168], [-1, 0, 112, 204, 92], [0, 0, 126, 214, 102], [1, 0, 112, 204, 92], [2, 0, 244, 152, 168], // rosy cheeks + face
+            [-2, 1, 86, 174, 74], [-1, 1, 224, 240, 196], [0, 1, 234, 246, 208], [1, 1, 224, 240, 196], [2, 1, 86, 174, 74], // legs + cream belly
+          ];
+          for (let fp = 0; fp < frogPixels.length; fp++) {
+            const [di, dj, fr, fg, fb] = frogPixels[fp];
+            const xI = cx + di, yJ = fyC + dj;
+            if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
+            plotCell(yJ * cols + xI, zDec + 0.28, L_DECOR, fr, fg, fb, G_FULL, fr * 0.85, fg * 0.85, fb * 0.85, 0.98, 0.12);
+          }
+        }
+      }
+    }
+
+    // Floating sakura petal blossom when KoiBridge.setPetalNote(...) is active
+    if (petalNoteState) {
+      const pX = petalNoteState.x;
+      const pY = petalNoteState.y;
+      const pR = 0.022;
+      const pRot = petalNoteState.rot;
+      const minI = Math.max(0, Math.floor((pX - pR * 1.4) * cols));
+      const maxI = Math.min(cols - 1, Math.ceil((pX + pR * 1.4) * cols));
+      const minJ = Math.max(0, Math.floor((pY - pR * aspect * 1.4) * rows));
+      const maxJ = Math.min(rows - 1, Math.ceil((pY + pR * aspect * 1.4) * rows));
+      const pulse = 0.82 + 0.18 * Math.sin(t * 3.0 + petalNoteState.phase);
+      for (let j = minJ; j <= maxJ; j++) {
+        const py = (j + 0.5) * invRows;
+        for (let i = minI; i <= maxI; i++) {
+          const px = (i + 0.5) * invCols;
+          const dx = px - pX;
+          const dy = (py - pY) / aspect;
+          const dist = Math.hypot(dx, dy);
+          if (dist > pR) continue;
+          const ang = Math.atan2(dy, dx) + pRot;
+          const petalShape = 0.42 + 0.58 * Math.abs(Math.cos(ang * 2.5));
+          const rf = dist / pR;
+          if (rf > petalShape) continue;
+          const idx = j * cols + i;
+          if (rf < 0.24) {
+            plotCell(idx, 4.48, L_DECOR, 255, 224, 130, G_FULL, 240, 190, 96, 1.0, 0.82 * pulse);
+          } else {
+            const mix = clamp((rf - 0.24) / (petalShape - 0.24 || 0.1), 0, 1);
+            const r = lerp(255, 255, mix);
+            const g = lerp(168, 224, mix);
+            const b = lerp(196, 236, mix);
+            plotCell(idx, 4.44, L_DECOR, r, g, b, G_FULL, r * 0.9, g * 0.88, b * 0.9, 0.98, 0.55 * pulse);
+          }
+        }
+      }
+    }
+
+    // --- LAYER 8: Clustered Hanging Weeping Willow Fronds ---
     if (params.showWillow) {
       const windAmt = Number(params.wind) || 0.85;
       const wDark = pal.willowDark;
@@ -8454,7 +7710,7 @@ function mount(container, options = {}) {
       const cj = Math.floor(gl.y * rows);
       if (ci < 0 || ci >= cols || cj < 0 || cj >= rows) continue;
       const idx = cj * cols + ci;
-      if (layerBuf[idx] === L_PAD || layerBuf[idx] === L_LOTUS) continue;
+      if (layerBuf[idx] === L_PAD || layerBuf[idx] === L_LOTUS || layerBuf[idx] === L_DECOR) continue;
 
       const mix = clamp(pulse * gAmt, 0, 1);
       plotCell(
@@ -8473,7 +7729,7 @@ function mount(container, options = {}) {
   }
 
   function renderRaster() {
-    const mode = params.renderMode || 'matrix';
+    const mode = normalizeRenderMode(params.renderMode || 'matrix');
     const u32 = rasterU32;
     const mR = pal.mortar[0];
     const mG = pal.mortar[1];
@@ -8481,7 +7737,7 @@ function mount(container, options = {}) {
     const seamTable = atlases.seam;
     const sheenTable = atlases.sheen;
 
-    if (mode === 'pixel') {
+    if (mode === 'pixel' || mode === 'fluid') {
       for (let j = 0; j < rows; j++) {
         const y0 = cellY0[j];
         const y1 = cellY1[j];
@@ -8758,7 +8014,7 @@ function mount(container, options = {}) {
       const cj = Math.floor(gl.y * rows);
       if (ci < 0 || ci >= cols || cj < 0 || cj >= rows) continue;
       const lyr = layerBuf[cj * cols + ci];
-      if (lyr === L_PAD || lyr === L_LOTUS) continue;
+      if (lyr === L_PAD || lyr === L_LOTUS || lyr === L_DECOR) continue;
 
       const gx = (ci + 0.5) * cellW;
       const gy = (cj + 0.5) * cellH;
@@ -8810,8 +8066,35 @@ function mount(container, options = {}) {
     ctx.fillRect(0, 0, cssW, cssH);
   }
 
+  function syncPauseState() {
+    if (destroyed) return;
+    const isHidden = typeof document !== 'undefined' && Boolean(document.hidden);
+    const shouldPause = userPaused || isHidden;
+    paused = shouldPause;
+    if (paused) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      foley.suspend();
+    } else {
+      lastFrameMs = 0;
+      if (params.sound) foley.resume();
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+  }
+
   function frame(nowMs) {
     if (destroyed) return;
+    if (paused) {
+      rafId = 0;
+      if (dirty) {
+        populateBuffer();
+        render();
+        dirty = false;
+      }
+      return;
+    }
     if (!lastFrameMs) lastFrameMs = nowMs;
     const rawDt = (nowMs - lastFrameMs) / 1000;
     lastFrameMs = nowMs;
@@ -8821,16 +8104,10 @@ function mount(container, options = {}) {
       fpsAvg = fpsAvg * 0.92 + (1 / rawDt) * 0.08;
     }
 
-    if (!paused) {
-      updateSimulation(dt);
-      populateBuffer();
-      render();
-      dirty = false;
-    } else if (dirty) {
-      populateBuffer();
-      render();
-      dirty = false;
-    }
+    updateSimulation(dt);
+    populateBuffer();
+    render();
+    dirty = false;
 
     statsAccum += rawDt;
     if (statsAccum > 0.45) {
@@ -8845,7 +8122,6 @@ function mount(container, options = {}) {
     const targetT = Math.max(0, Number.isFinite(Number(t)) ? Number(t) : 0);
     suppressFoley = true;
     try {
-      // Reset deterministically to seed state at t = 0 and replay in exact fixed steps
       simTime = 0;
       activeLineTick = 0;
       lastAutoSyncTime = -1;
@@ -8892,7 +8168,29 @@ function mount(container, options = {}) {
     }
   }
 
+  function onVisibilityChange() {
+    syncPauseState();
+  }
+
+  function onPageHide() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    paused = true;
+    foley.suspend();
+  }
+
+  function onPageShow() {
+    syncPauseState();
+  }
+
   canvas.addEventListener('pointerdown', onPointerDown);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange);
+  }
+  window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('pageshow', onPageShow);
 
   const ro = new ResizeObserver(() => {
     if (destroyed) return;
@@ -8910,6 +8208,7 @@ function mount(container, options = {}) {
     buildScene();
     if (Number.isFinite(Number(options.fixedTime))) {
       setTime(Number(options.fixedTime));
+      userPaused = true;
       paused = true;
     } else {
       populateBuffer();
@@ -8919,16 +8218,18 @@ function mount(container, options = {}) {
   } finally {
     suppressFoley = false;
   }
-  rafId = requestAnimationFrame(frame);
+  if (!paused) {
+    rafId = requestAnimationFrame(frame);
+  }
 
   function getCodeLines() {
-    const activeKoiCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5) + kois.filter((k) => k.isFry).length);
+    const activeKoiCount = getActiveKoiCount();
     const activeIdx = Math.floor(activeLineTick * 0.9) % (activeKoiCount + 5);
     const clock = formatClock(params.timeOfDay);
     const tintLabel = (WATER_TINTS[effectiveWaterTint()] || WATER_TINTS.emerald).label;
     const lpLabel = (LOTUS_PALETTES[seedMeta.lotusPaletteKey] || LOTUS_PALETTES.blush).label;
     const lines = [
-      { text: `// living-pond.js — ${pal.name} · ${clock} · seed ${seed}`, kind: 'comment' },
+      { text: `// pond-engine.html — ${pal.name} · ${clock} · seed ${seed}`, kind: 'comment' },
       { text: `// ${cols}×${rows} (${cellCount} cells, ${cellW.toFixed(1)}px) · ${tintLabel} · ${seedMeta.layoutLabel} · mode: ${params.renderMode}`, kind: 'comment' },
       { text: `const ENV = { sun: [${pal.sunX.toFixed(2)}, ${pal.sunY.toFixed(2)}], elev: ${pal.sunElev.toFixed(0)}°, bloom: ${pal.bloomOpen.toFixed(2)}, wind: ${Number(params.wind).toFixed(2)} };`, kind: 'code', active: activeIdx === 0 },
       { text: `const FLORA = { pads: ${pads.length}, lotus: ${lotuses.filter((l) => l.kind === 'bloom').length}, palette: '${lpLabel}', willow: ${params.showWillow ? willowStrands.length : 0} };`, kind: 'code', active: activeIdx === 1 },
@@ -8961,6 +8262,14 @@ function mount(container, options = {}) {
     return lines;
   }
 
+  function flushIfPaused() {
+    if (paused && !destroyed) {
+      populateBuffer();
+      render();
+      dirty = false;
+    }
+  }
+
   window.KoiBridge = {
     setTimeOfDay(h) {
       const val = Number(h);
@@ -8968,46 +8277,249 @@ function mount(container, options = {}) {
       baseTimeOfDay = ((val % 24) + 24) % 24;
       params.timeOfDay = baseTimeOfDay;
       dirty = true;
+      flushIfPaused();
     },
     setWaterTint(tint) {
       if (!tint) return;
-      params.waterTint = String(tint);
+      params.waterTint = normalizeWaterTint(tint);
       updateSeedRecipe();
       dirty = true;
+      flushIfPaused();
     },
     setKoiSet(setKey) {
-      if (!setKey) return;
-      params.koiSet = String(setKey);
-      suppressFoley = true;
-      try { buildScene(); } finally { suppressFoley = false; }
+      if (!setKey || !KOI_SETS[String(setKey)]) return;
+      const key = String(setKey);
+      params.koiSet = key;
+      if (!hasCustomRoster) {
+        suppressFoley = true;
+        try { buildScene(); } finally { suppressFoley = false; }
+      } else if (kois.length > 0) {
+        const setCoats = KOI_SETS[key];
+        for (let i = 0; i < kois.length; i++) {
+          const baseCoat = setCoats[i % setCoats.length];
+          kois[i].coat = { ...baseCoat };
+          kois[i].name = baseCoat.name;
+        }
+      }
       updateSeedRecipe();
       dirty = true;
+      flushIfPaused();
     },
     setRenderMode(mode) {
       if (!mode) return;
-      params.renderMode = String(mode);
+      params.renderMode = normalizeRenderMode(mode);
       dirty = true;
+      flushIfPaused();
     },
     setSound(want) {
       const flag = Boolean(want);
       params.sound = flag;
       applySoundState(flag);
+      if (paused && flag) foley.suspend();
+    },
+    setPaused(nextPaused) {
+      userPaused = Boolean(nextPaused);
+      syncPauseState();
+    },
+    setKoiCount(count) {
+      const clamped = normalizeKoiCount(count);
+      params.koiCount = clamped;
+      if (!hasCustomRoster && kois.length < clamped) {
+        const activeSet = KOI_SETS[params.koiSet] || KOI_SETS.showstoppers;
+        const aspect = cssW / cssH;
+        const portraitBoost = aspect < 0.75 ? 1.18 : 1.0;
+        while (kois.length < clamped) {
+          const i = kois.length;
+          kois.push(makeKoi(i, activeSet[i % activeSet.length], seedMeta.layoutId, actionRng, portraitBoost));
+        }
+      }
+      updateSeedRecipe();
+      dirty = true;
+      flushIfPaused();
+    },
+    setKoiRoster(rosterInput) {
+      const parsed = parseJsonOrValue(rosterInput);
+      if (!Array.isArray(parsed)) return;
+      hasCustomRoster = true;
+      const existingById = new Map();
+      for (let i = 0; i < kois.length; i++) {
+        const k = kois[i];
+        existingById.set(String(k.rosterId ?? k.id), k);
+      }
+      const aspect = cssW / cssH;
+      const portraitBoost = aspect < 0.75 ? 1.18 : 1.0;
+      const nextKois = [];
+      const limit = Math.min(parsed.length, 6);
+      for (let i = 0; i < limit; i++) {
+        const entry = parsed[i];
+        if (!entry || typeof entry !== 'object') continue;
+        const rid = String(entry.id ?? `koi-${i}`);
+        const coat = buildCoatFromRoster(entry);
+        const pSeed = Number.isFinite(Number(entry.patternSeed))
+          ? (Math.floor(Number(entry.patternSeed)) >>> 0)
+          : hashSeedStr(rid);
+        const growth = clamp(Number.isFinite(Number(entry.growthProgress)) ? Number(entry.growthProgress) : 1.0, 0, 1);
+        const isRev = Boolean(entry.isReversedVariant);
+        const prev = existingById.get(rid);
+        if (prev) {
+          prev.id = rid;
+          prev.rosterId = rid;
+          prev.name = coat.name;
+          prev.coat = coat;
+          prev.patternSeed = pSeed;
+          prev.isReversedVariant = isRev;
+          prev.growthProgress = growth;
+          prev.isFry = growth < 0.85;
+          const gScale = lerp(0.54, 1.0, growth);
+          prev.len = (prev.baseLen || prev.len) * gScale;
+          prev.width = (prev.baseWidth || prev.width) * lerp(0.58, 1.0, growth);
+          prev.segDist = prev.len / (prev.segCount - 1);
+          nextKois.push(prev);
+        } else {
+          const spawnRng = createRng(pSeed || (i + 1));
+          nextKois.push(makeKoi(i, coat, seedMeta.layoutId, spawnRng, portraitBoost, {
+            rosterId: rid,
+            patternSeed: pSeed,
+            isReversedVariant: isRev,
+            growthProgress: growth,
+          }));
+        }
+      }
+      kois = nextKois;
+      params.koiCount = clamp(kois.length || 1, 1, 6);
+      updateSeedRecipe();
+      dirty = true;
+      flushIfPaused();
+    },
+    setEggs(eggsInput) {
+      const parsed = parseJsonOrValue(eggsInput);
+      if (!Array.isArray(parsed)) return;
+      const prevById = new Map();
+      for (let i = 0; i < persistentEggs.length; i++) {
+        prevById.set(String(persistentEggs[i].id), persistentEggs[i]);
+      }
+      const nextEggs = [];
+      const slots = [
+        [0.32, 0.34], [0.62, 0.38], [0.46, 0.62], [0.28, 0.66],
+      ];
+      const limit = Math.min(parsed.length, 4);
+      for (let i = 0; i < limit; i++) {
+        const item = parsed[i];
+        if (!item || typeof item !== 'object') continue;
+        const eid = String(item.id ?? `egg-${i}`);
+        const prev = prevById.get(eid);
+        const h = hashSeedStr(eid);
+        const slot = slots[i % slots.length];
+        const jx = (((h & 0xff) / 255) - 0.5) * 0.08;
+        const jy = ((((h >> 8) & 0xff) / 255) - 0.5) * 0.08;
+        nextEggs.push({
+          id: eid,
+          x: prev ? prev.x : clamp(slot[0] + jx, 0.14, 0.86),
+          y: prev ? prev.y : clamp(slot[1] + jy, 0.16, 0.84),
+          phase: prev ? prev.phase : ((h % 628) / 100),
+          baseRgb: resolveColorRgb(item.baseColor, [255, 246, 222]),
+          secRgb: resolveColorRgb(item.secondaryColor, [255, 198, 164]),
+          pattern: item.pattern ? String(item.pattern) : '',
+          isMystery: Boolean(item.isMystery),
+          coTapped: Boolean(item.coTapped),
+          progress: clamp(Number(item.progress) || 0, 0, 1),
+        });
+      }
+      persistentEggs = nextEggs;
+      dirty = true;
+      flushIfPaused();
+    },
+    setDecorations(decorInput) {
+      const parsed = parseJsonOrValue(decorInput);
+      if (!Array.isArray(parsed)) return;
+      const prevById = new Map();
+      for (let i = 0; i < decorations.length; i++) {
+        prevById.set(String(decorations[i].id), decorations[i]);
+      }
+      const allowed = new Set(['lantern', 'lotus', 'stone', 'frog']);
+      const nextDecor = [];
+      for (let i = 0; i < parsed.length; i++) {
+        const item = parsed[i];
+        if (!item || typeof item !== 'object') continue;
+        const type = String(item.type || '').trim().toLowerCase();
+        if (!allowed.has(type)) continue;
+        const did = String(item.id ?? `decor-${i}`);
+        const prev = prevById.get(did);
+        const h = hashSeedStr(did);
+        nextDecor.push({
+          id: did,
+          type,
+          x: clamp(Number.isFinite(Number(item.x)) ? Number(item.x) : 0.5, 0.05, 0.95),
+          y: clamp(Number.isFinite(Number(item.y)) ? Number(item.y) : 0.5, 0.06, 0.94),
+          phase: prev ? prev.phase : ((h % 628) / 100),
+          nextRipple: prev ? prev.nextRipple : (1.8 + (h % 300) / 100),
+        });
+      }
+      decorations = nextDecor;
+      dirty = true;
+      flushIfPaused();
+    },
+    setPetalNote(noteInput) {
+      if (noteInput === null || noteInput === undefined) {
+        petalNoteState = null;
+        dirty = true;
+        flushIfPaused();
+        return;
+      }
+      let parsed = noteInput;
+      if (typeof noteInput === 'string') {
+        try {
+          parsed = JSON.parse(noteInput);
+        } catch {
+          return;
+        }
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        petalNoteState = null;
+        dirty = true;
+        flushIfPaused();
+        return;
+      }
+      const trimmedText = String(parsed.text || '').trim();
+      if (!trimmedText) {
+        petalNoteState = null;
+        dirty = true;
+        flushIfPaused();
+        return;
+      }
+      const prev = petalNoteState;
+      petalNoteState = {
+        text: trimmedText,
+        sender: String(parsed.sender || '').trim(),
+        x: prev ? prev.x : 0.42,
+        y: prev ? prev.y : 0.34,
+        vx: prev ? prev.vx : 0.014,
+        vy: prev ? prev.vy : 0.008,
+        rot: prev ? prev.rot : 0.3,
+        phase: prev ? prev.phase : 0.7,
+        nextRipple: prev ? prev.nextRipple : 1.5,
+      };
+      addRipple(petalNoteState.x, petalNoteState.y, 0.10, 0.45, false);
+      dirty = true;
+      flushIfPaused();
     },
     scatterFood(nx, ny) {
       const x = Number.isFinite(Number(nx)) ? clamp(Number(nx), 0.08, 0.92) : (0.30 + actionRng.next() * 0.40);
       const y = Number.isFinite(Number(ny)) ? clamp(Number(ny), 0.12, 0.88) : (0.30 + actionRng.next() * 0.40);
       scatterFood(x, y, actionRng);
+      flushIfPaused();
     },
     dropRipple(nx, ny) {
       const x = Number.isFinite(Number(nx)) ? clamp(Number(nx), 0.06, 0.94) : 0.5;
       const y = Number.isFinite(Number(ny)) ? clamp(Number(ny), 0.08, 0.92) : 0.5;
       addRipple(x, y, 0.22, 0.95);
+      flushIfPaused();
     },
     triggerBreed() {
-      const adultCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5));
-      if (adultCount < 2) return false;
-      const idxA = matingPairCursor % adultCount;
-      const idxB = (matingPairCursor + 1) % adultCount;
+      const activeCount = getActiveKoiCount();
+      if (activeCount < 2) return false;
+      const idxA = matingPairCursor % activeCount;
+      const idxB = (matingPairCursor + 1) % activeCount;
       matingPairCursor++;
       mating = {
         idxA, idxB,
@@ -9016,10 +8528,16 @@ function mount(container, options = {}) {
         age: 0, theta: 0, lastRipple: -10, eggSpawned: false,
       };
       addRipple(mating.cx, mating.cy, 0.24, 0.85);
+      flushIfPaused();
       return true;
     },
     captureSnapshot(size = 360) {
       try {
+        if (dirty) {
+          populateBuffer();
+          render();
+          dirty = false;
+        }
         const out = document.createElement('canvas');
         out.width = size;
         out.height = size;
@@ -9036,19 +8554,44 @@ function mount(container, options = {}) {
     },
     getKoiAt(nx, ny) {
       const x = Number(nx), y = Number(ny);
-      let best = null, bestD = 0.095;
-      for (let i = 0; i < kois.length; i++) {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      const activeCount = getActiveKoiCount();
+      let best = null, bestD = 0.11;
+      for (let i = 0; i < activeCount; i++) {
         const k = kois[i];
         const d = Math.hypot(k.x - x, k.y - y);
         if (d < bestD) { bestD = d; best = k; }
       }
       if (!best) return null;
+      return best.rosterId ? String(best.rosterId) : String(best.coat?.label || best.name);
+    },
+    getKoiSets() {
+      const out = {};
+      for (const [k, list] of Object.entries(KOI_SETS)) {
+        out[k] = list.map((c) => ({ name: c.name, label: c.label, patternGene: c.patternGene || null }));
+      }
+      return out;
+    },
+    getDebugState() {
+      const activeCount = getActiveKoiCount();
       return {
-        id: best.id,
-        name: best.coat.label,
-        pattern: best.coat.patternGene || best.coat.name,
-        isFry: Boolean(best.isFry),
-        mode: best.mode,
+        koiCount: params.koiCount,
+        activeKoiCount: activeCount,
+        totalKoiObjects: kois.length,
+        koiIds: kois.slice(0, activeCount).map((k) => String(k.rosterId ?? k.id)),
+        koiCoords: kois.slice(0, activeCount).map((k) => ({ id: String(k.rosterId ?? k.id), x: k.x, y: k.y, patternSeed: k.patternSeed, isReversedVariant: Boolean(k.isReversedVariant) })),
+        koiCoats: kois.slice(0, activeCount).map((k) => ({ id: String(k.rosterId ?? k.id), name: k.coat?.name || k.name, body: k.coat?.body || null, patch: k.coat?.patch || null })),
+        eggColors: persistentEggs.map((e) => ({ id: e.id, baseRgb: e.baseRgb, secRgb: e.secRgb })),
+        ceremonyEggs: eggs.length,
+        persistentEggs: persistentEggs.length,
+        decorations: decorations.length,
+        hasPetalNote: Boolean(petalNoteState),
+        paused,
+        userPaused,
+        isEmbed,
+        renderMode: params.renderMode,
+        waterTint: params.waterTint,
+        koiSet: params.koiSet,
       };
     },
   };
@@ -9069,10 +8612,13 @@ function mount(container, options = {}) {
         }
         return;
       }
+      if (key === 'waterTint') value = normalizeWaterTint(value);
+      if (key === 'renderMode') value = normalizeRenderMode(value);
+      if (key === 'koiCount') value = normalizeKoiCount(value);
       params[key] = value;
       if (key === 'timeOfDay') baseTimeOfDay = Number(value) || 0;
       if (key === 'density') resize();
-      if (key === 'koiSet') {
+      if (key === 'koiSet' && !hasCustomRoster) {
         suppressFoley = true;
         try { buildScene(); } finally { suppressFoley = false; }
         updateSeedRecipe();
@@ -9115,29 +8661,13 @@ function mount(container, options = {}) {
       dirty = false;
     },
     setPaused(nextPaused) {
-      paused = Boolean(nextPaused);
-      if (!paused) lastFrameMs = 0;
+      userPaused = Boolean(nextPaused);
+      syncPauseState();
     },
     setTime,
     runAction(actionId) {
       if (actionId === 'breed') {
-        const adultCount = Math.min(kois.length, clamp(Math.round(Number(params.koiCount) || 5), 1, 5));
-        if (adultCount >= 2) {
-          const idxA = matingPairCursor % adultCount;
-          const idxB = (matingPairCursor + 1) % adultCount;
-          matingPairCursor++;
-          mating = {
-            idxA,
-            idxB,
-            cx: 0.44 + actionRng.next() * 0.14,
-            cy: 0.42 + actionRng.next() * 0.16,
-            age: 0,
-            theta: 0,
-            lastRipple: -10,
-            eggSpawned: false,
-          };
-          addRipple(mating.cx, mating.cy, 0.24, 0.85);
-        }
+        window.KoiBridge.triggerBreed();
       } else if (actionId === 'feed') {
         scatterFood(0.30 + actionRng.next() * 0.38, 0.30 + actionRng.next() * 0.38, actionRng);
       } else if (actionId === 'ripple') {
@@ -9155,6 +8685,11 @@ function mount(container, options = {}) {
       Object.assign(params, defaultParams, manifest.presets?.[presetName]?.params || {});
       baseTimeOfDay = Number(params.timeOfDay) || 7.5;
       seed = 1042;
+      hasCustomRoster = false;
+      persistentEggs = [];
+      decorations = [];
+      petalNoteState = null;
+      userPaused = false;
       paused = false;
       simTime = 0;
       activeLineTick = 0;
@@ -9171,6 +8706,7 @@ function mount(container, options = {}) {
       populateBuffer();
       render();
       dirty = false;
+      syncPauseState();
     },
     getState() {
       return {
@@ -9193,9 +8729,15 @@ function mount(container, options = {}) {
     destroy() {
       destroyed = true;
       foley.destroy();
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
       ro.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       canvas.remove();
     },
   };

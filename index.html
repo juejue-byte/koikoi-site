@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoiKoi — Living Pond for iOS</title>
-  <meta name="description" content="Collect, breed, and share a living phosphor koi pond on iPhone." />
+  <title>KoiKoi — Cute Pixel Koi Pond for iOS</title>
+  <meta name="description" content="Raise cute pixel-art koi solo offline or share a pond with your partner using a 6-character code on iPhone." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23071915'/%3E%3Cpath d='M32 10C44 10 52 19 52 31C52 37 49 42 45 45C46 39 44 33 38 30C33 27 29 22 30 15C30.4 12.2 31 10.6 32 10Z' fill='%23FAF5EE'/%3E%3Ccircle cx='40' cy='19' r='3.5' fill='%23E64A2C'/%3E%3Cpath d='M32 54C20 54 12 45 12 33C12 27 15 22 19 19C18 25 20 31 26 34C31 37 35 42 34 49C33.6 51.8 33 53.4 32 54Z' fill='%23E64A2C'/%3E%3Ccircle cx='24' cy='45' r='3.2' fill='%23FAF5EE'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -34,7 +34,7 @@
       display: block;
     }
 
-    /* Architectural Top Strip — Crisp 2px geometry, zero puffy pills */
+    /* Top Strip — Crisp 2px hairline geometry, zero puffy pills */
     .top-bar {
       position: fixed;
       top: 18px;
@@ -99,7 +99,7 @@
     .nav-plate a:first-child { border-left: none; }
     .nav-plate a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
 
-    /* Architectural Bottom Console — Single flat ruled bar, no pill-in-pill */
+    /* Bottom Console — Single flat ruled bar, no pill-in-pill */
     .bottom-bar {
       position: fixed;
       bottom: 18px;
@@ -154,7 +154,7 @@
   </style>
 </head>
 <body>
-  <iframe id="pond" src="engine.html?hud=0&embed=1&seed=1042&p.koiSet=classic&p.koiCount=2" title="KoiKoi Living Pond"></iframe>
+  <iframe id="pond" src="engine.html?hud=0&embed=1&seed=1042&p.koiSet=classic&p.koiCount=2" title="KoiKoi Pixel Koi Pond"></iframe>
 
   <header class="top-bar">
     <div class="plate brand-plate">
@@ -167,7 +167,7 @@
       </svg>
       <div>
         <div class="brand-name">KoiKoi</div>
-        <div class="brand-sub">Collect &amp; explore a living pond · iOS</div>
+        <div class="brand-sub">Cute pixel koi pond · Solo &amp; Couples (6-char code)</div>
       </div>
     </div>
 
