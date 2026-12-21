@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — KoiKoi</title>
+  <style>
+    :root { --bg:#050f0d; --card:rgba(14,29,25,0.86); --hairline:rgba(156,220,188,0.16); --ink:#eef8f3; --muted:#9ab5aa; --jade:#5ea87a; --amber:#f5b841; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; line-height: 1.65; padding: 32px 20px 64px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    a { color: var(--jade); }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 13px; text-decoration: none; }
+    h1 { font-family: Georgia, serif; font-size: 34px; font-weight: 500; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px; margin-bottom: 18px; }
+    h2 { font-size: 17px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      background: rgba(5,15,13,0.75); border: 1px solid var(--hairline);
+      color: var(--ink); font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      margin-top: 16px; width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: var(--jade); color: #04120b; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    #form-status { margin-top: 12px; font-size: 13px; font-family: ui-monospace, monospace; color: var(--amber); }
+    .faq p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .faq strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to KoiKoi</a>
+    <h1>KoiKoi Support</h1>
+    <p class="sub">Need help pairing a shared pond, restoring a Shared Pond Pass, or reporting a bug? Send us a message below.</p>
+
+    <div class="card faq">
+      <h2>Quick Answers</h2>
+      <p><strong>Do I need iCloud storage to pair with my partner?</strong><br/>No! KoiKoi uses a 6-character Pond Invite Code—zero iCloud storage and zero email signup required.</p>
+      <p><strong>How does "One Pays, Both Get Pro" work?</strong><br/>When either partner subscribes to the Shared Pond Pass, Pro unlocks automatically for both people in that shared pond.</p>
+      <p><strong>How do I restore purchases or cancel a subscription?</strong><br/>Tap <em>Pond → Partner → Restore Purchases</em> inside KoiKoi, or manage billing in <a href="https://apps.apple.com/account/subscriptions">Apple Account Settings</a>.</p>
+    </div>
+
+    <div class="card" id="contact">
+      <h2>Contact Support</h2>
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+        <input type="hidden" name="from_name" value="KoiKoi Support" />
+        <input type="hidden" name="app" value="KoiKoi (iOS)" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <label for="email">Your Email (so we can reply)</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="General">General Question</option>
+          <option value="Shared Pond">Shared Pond &amp; Pairing</option>
+          <option value="Billing">Purchases &amp; Subscriptions</option>
+          <option value="Bug Report">Bug Report</option>
+          <option value="Data Request">Privacy / Data Request</option>
+        </select>
+
+        <label for="subject-input">Summary</label>
+        <input id="subject-input" name="summary" type="text" required placeholder="Brief summary" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Tell us what happened or how we can help..."></textarea>
+
+        <button type="submit">Send Support Message</button>
+        <div id="form-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('support-form');
+    const statusEl = document.getElementById('form-status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Sending...';
+      const data = new FormData(form);
+      const topic = data.get('topic') || 'General';
+      const summary = data.get('summary') || 'Support';
+      data.append('subject', `[KoiKoi] ${topic}: ${summary}`);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          statusEl.textContent = 'Message sent! We will reply soon.';
+          form.reset();
+        } else {
+          statusEl.textContent = json.message || 'Could not send right now. Please try again.';
+        }
+      } catch {
+        statusEl.textContent = 'Network error. Please check your connection and try again.';
+      }
+    });
+  </script>
+</body>
+</html>
