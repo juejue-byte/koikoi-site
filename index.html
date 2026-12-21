@@ -3,594 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoiKoi — Living Phosphor Koi Pond for iPhone</title>
-  <meta name="description" content="Raise luminous Phosphor Matrix koi together on iPhone. Drop floating petal notes, breed Zodiac & Tarot patterns, and feed your shared pond right from your Home Screen." />
+  <title>KoiKoi — Collect &amp; Explore a Living Pond</title>
+  <meta name="description" content="Collect, breed, and explore a living phosphor koi pond on iPhone." />
   <style>
     :root {
-      --bg: #040c0a;
-      --bg-elev: #081512;
-      --surface: rgba(9, 20, 18, 0.78);
-      --card: rgba(12, 26, 23, 0.84);
-      --hairline: rgba(154, 218, 186, 0.15);
-      --hairline-bright: rgba(154, 218, 186, 0.32);
+      --glass: rgba(7, 16, 14, 0.72);
+      --hairline: rgba(162, 224, 194, 0.18);
+      --hairline-hi: rgba(162, 224, 194, 0.38);
       --ink: #eef8f3;
-      --muted: #92b0a3;
+      --muted: rgba(220, 240, 230, 0.72);
       --jade: #5ea87a;
       --amber: #f5b841;
-      --petal: #ffb3c6;
-      --biolume: #00f5d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: radial-gradient(circle at 20% 0%, #0b241e 0%, var(--bg) 52%);
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04100d;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
     }
-    .serif { font-family: "New York", "Iowan Old Style", Georgia, serif; }
-    .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-
-    /* Nav */
-    .nav {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 22px 24px;
+    #pond {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: block;
+    }
+    .hud-top {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      right: 24px;
+      z-index: 10;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
     }
-    .brand {
+    .title-card {
+      pointer-events: auto;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+    }
+    .title-card h1 {
+      font-family: "New York", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .title-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .legal-nav {
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 16px;
-      letter-spacing: -0.01em;
+      gap: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
     }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 999px;
-      background: var(--jade);
-      box-shadow: 0 0 16px var(--jade);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13px;
-    }
-    .nav-links a {
+    .legal-nav a {
       color: var(--muted);
       text-decoration: none;
       transition: color 140ms ease;
     }
-    .nav-links a:hover { color: var(--ink); }
+    .legal-nav a:hover { color: var(--ink); }
 
-    /* Split Hero with REAL iPhone running REAL engine.html */
-    .hero {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 28px 24px 80px;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
-      align-items: center;
+    .hud-bottom {
+      position: fixed;
+      bottom: 22px;
+      left: 24px;
+      right: 24px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
     }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 12px; gap: 40px; }
-    }
-    .eyebrow {
-      display: inline-flex;
+    .dock {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 8px 10px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--hairline);
+      max-width: 100%;
+    }
+    select, button {
+      font-family: inherit;
       font-size: 12px;
-      color: var(--petal);
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(38px, 5.4vw, 62px);
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .lead {
-      font-size: 17px;
-      color: #bdd6cb;
-      max-width: 500px;
-      margin-bottom: 28px;
-    }
-
-    /* Live Interactive Controls on Website */
-    .live-controls {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 24px;
-      space-y: 12px;
-    }
-    .ctrl-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-    .chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--hairline);
       color: var(--ink);
-      font-size: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 7px 12px;
       cursor: pointer;
-      transition: all 140ms ease;
+      outline: none;
+      transition: border-color 140ms ease, background 140ms ease;
     }
-    .chip:hover { border-color: var(--hairline-bright); }
-    .chip.active {
+    select:hover, button:hover {
+      border-color: var(--hairline-hi);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    select option { background: #0a1815; color: #eef8f3; }
+    .btn-breed {
+      background: var(--amber);
+      color: #191003;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-breed:hover { background: #ffc857; }
+    .btn-feed {
       background: var(--jade);
       color: #04130b;
-      border-color: var(--jade);
+      border-color: transparent;
       font-weight: 600;
     }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 140ms ease, opacity 140ms ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--jade); color: #04130b; }
-    .btn-amber { background: var(--amber); color: #191103; }
-    .btn-glass { background: var(--surface); color: var(--ink); border-color: var(--hairline-bright); }
+    .btn-feed:hover { background: #6ec08d; }
 
-    /* Real iPhone 16 Pro Bezel hosting REAL engine.html */
-    .phone-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+    @media (max-width: 640px) {
+      .hud-top { top: 14px; left: 14px; right: 14px; flex-direction: column; }
+      .hud-bottom { bottom: 14px; left: 14px; right: 14px; }
+      .dock { border-radius: 18px; }
     }
-    .iphone {
-      position: relative;
-      width: 336px;
-      height: 696px;
-      border-radius: 48px;
-      border: 7px solid #18211f;
-      box-shadow: 0 32px 90px rgba(0,0,0,0.68), 0 0 0 1px rgba(154,218,186,0.18), 0 0 80px rgba(94,168,122,0.14);
-      overflow: hidden;
-      background: #04110e;
-    }
-    .iphone iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .island {
-      position: absolute;
-      top: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96px;
-      height: 24px;
-      border-radius: 999px;
-      background: #000;
-      z-index: 10;
-      pointer-events: none;
-    }
-    .phone-top-hud {
-      position: absolute;
-      top: 44px;
-      left: 14px;
-      right: 14px;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-    .pill {
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(9, 18, 16, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(154, 218, 186, 0.18);
-      font-size: 11px;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .petal-toast {
-      position: absolute;
-      top: 90px;
-      left: 16px;
-      z-index: 10;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255, 179, 198, 0.94);
-      color: #29101a;
-      font-size: 11px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-      cursor: pointer;
-      border: none;
-    }
-    .phone-dock {
-      position: absolute;
-      bottom: 20px;
-      left: 14px;
-      right: 14px;
-      z-index: 10;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .dock-item {
-      padding: 8px 4px;
-      border-radius: 999px;
-      background: rgba(9, 18, 16, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(154, 218, 186, 0.18);
-      color: var(--ink);
-      text-align: center;
-      font-size: 10px;
-      cursor: pointer;
-      transition: transform 120ms ease;
-    }
-    .dock-item:hover { transform: translateY(-1px); border-color: rgba(154,218,186,0.38); }
-    .dock-item b { display: block; font-size: 13px; line-height: 1.1; margin-bottom: 2px; }
-    .home-bar {
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 112px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.32);
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    /* Sections */
-    .section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 76px 24px;
-      border-top: 1px solid var(--hairline);
-    }
-    .section-kicker {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--jade);
-      margin-bottom: 10px;
-    }
-    .section h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.12;
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-    .section-sub {
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 34px;
-      font-size: 15px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      padding: 24px;
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(94, 168, 122, 0.14);
-      color: var(--jade);
-      margin-bottom: 12px;
-    }
-    .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--muted); }
-
-    .sets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .set-card {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 18px;
-      padding: 20px;
-      cursor: pointer;
-      transition: border-color 140ms ease, transform 140ms ease;
-    }
-    .set-card:hover { border-color: var(--hairline-bright); transform: translateY(-2px); }
-    .swatch-bar { height: 5px; border-radius: 999px; margin-bottom: 12px; }
-
-    footer {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 40px 24px 64px;
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
-    footer a:hover { color: var(--ink); }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html" class="brand">
-      <span class="brand-dot"></span>
-      <span>KoiKoi</span>
-    </a>
-    <div class="nav-links">
-      <a href="#rituals">Shared Pond</a>
-      <a href="#sets">KoiDex Sets</a>
+  <!-- Fullscreen REAL Phosphor Matrix Pond -->
+  <iframe id="pond" src="engine.html?hud=0&embed=1&seed=1042" title="KoiKoi Living Pond"></iframe>
+
+  <header class="hud-top">
+    <div class="title-card">
+      <h1>KoiKoi</h1>
+      <p>Collect, breed, and explore a living pond on iOS.</p>
+    </div>
+    <nav class="legal-nav">
       <a href="privacy.html">Privacy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
       <a href="support.html#contact">Support</a>
+    </nav>
+  </header>
+
+  <div class="hud-bottom">
+    <div class="dock">
+      <select id="sel-theme" aria-label="Pond Theme">
+        <option value="jade|7.5">Deep Jade · Morning</option>
+        <option value="emerald|13.0">Emerald Spring · Midday</option>
+        <option value="sakura|18.0">Sakura Dusk</option>
+        <option value="obsidian|22.4">Obsidian Void · Glow</option>
+        <option value="aurora|22.8">Aurora Night</option>
+        <option value="onsen|8.5">Snowy Onsen</option>
+        <option value="coral|17.6">Sunset Reef</option>
+        <option value="moss|11.5">Kyoto Moss</option>
+        <option value="tea|18.2">Autumn Tea</option>
+        <option value="moonlit|22.4">Moonlit Teal</option>
+      </select>
+
+      <select id="sel-set" aria-label="Koi Set">
+        <option value="showstoppers">Set: Showstoppers</option>
+        <option value="zodiac">Set: Zodiac Hemospectrum</option>
+        <option value="tarot">Set: Major Arcana</option>
+        <option value="craft">Set: Japanese Craft</option>
+        <option value="classic">Set: Classic Koi</option>
+      </select>
+
+      <button id="btn-feed" class="btn-feed">Feed</button>
+      <button id="btn-breed" class="btn-breed">Pair &amp; Breed</button>
     </div>
-  </nav>
-
-  <main class="hero">
-    <div>
-      <div class="eyebrow mono">✿ iOS 17+ · Real Phosphor Matrix Engine · Home Widgets</div>
-      <h1 class="serif">A living koi pond<br/>for the two of you.</h1>
-      <p class="lead">
-        Raise luminous procedural koi together, float 1-line petal notes across each other's Home Screen, and co-hatch rare Zodiac, Tarot, and Glass Chroma patterns.
-      </p>
-
-      <!-- Live Interactive Remote Controlling the REAL Engine inside the iPhone! -->
-      <div class="live-controls">
-        <div class="ctrl-label mono">
-          <span>Try Live Pond Engine →</span>
-          <span id="live-status" style="color: var(--jade);">Showstoppers · Morning</span>
-        </div>
-
-        <div class="chip-row" id="set-chips">
-          <button class="chip active" data-set="showstoppers">Showstoppers</button>
-          <button class="chip" data-set="zodiac">Zodiac Hemospectrum</button>
-          <button class="chip" data-set="tarot">Tarot Arcana</button>
-          <button class="chip" data-set="craft">Japanese Craft</button>
-          <button class="chip" data-set="classic">Classic Koi</button>
-        </div>
-
-        <div class="chip-row" id="time-chips">
-          <button class="chip active" data-hour="7.5" data-tint="jade">Morning Sun</button>
-          <button class="chip" data-hour="13.0" data-tint="emerald">Midday Emerald</button>
-          <button class="chip" data-hour="18.2" data-tint="tea">Dusk Olive</button>
-          <button class="chip" data-hour="22.4" data-tint="moonlit">Blue Hour (Glow)</button>
-        </div>
-
-        <div class="action-row">
-          <button id="btn-breed" class="btn btn-amber">🥚 Watch Yin-Yang Breed</button>
-          <button id="btn-feed" class="btn btn-primary">Drop Food Pellets</button>
-        </div>
-      </div>
-
-      <p class="mono" style="font-size: 12px; color: var(--muted);">
-        90% water · 10% obsidian glass · Syncs to your iPhone's real clock · Zero ads
-      </p>
-    </div>
-
-    <!-- Real iPhone Frame Running the EXACT Real Pond Engine -->
-    <div class="phone-stage">
-      <div class="iphone">
-        <iframe id="pond-frame" src="engine.html?hud=0&embed=1&seed=1042" title="KoiKoi Live Pond Engine"></iframe>
-        <div class="island"></div>
-
-        <div class="phone-top-hud">
-          <div class="pill">
-            <span style="width:7px;height:7px;border-radius:999px;background:var(--jade);display:inline-block;"></span>
-            <span>Shared Pond ♡</span>
-          </div>
-          <div class="pill mono">
-            <span style="color:var(--petal);">✿ 14d</span>
-            <span style="opacity:0.4;">|</span>
-            <span style="color:var(--amber);">✦ 8</span>
-          </div>
-        </div>
-
-        <button id="phone-petal" class="petal-toast">✿ Maya: “let's hatch our egg tonight ♡”</button>
-
-        <div class="phone-dock mono">
-          <button class="dock-item" id="dock-petal"><b style="color:var(--petal);">✿</b>Petal</button>
-          <button class="dock-item" id="dock-breed"><b style="color:var(--amber);">🥚</b>Breed</button>
-          <button class="dock-item" id="dock-dex"><b style="color:var(--biolume);">✦</b>KoiDex</button>
-          <button class="dock-item" id="dock-mode"><b>◫</b>ASCII</button>
-        </div>
-        <div class="home-bar"></div>
-      </div>
-      <span class="mono" style="font-size: 11px; color: var(--muted);">
-        Live WebGL/Canvas preview — tap water inside the phone to feed
-      </span>
-    </div>
-  </main>
-
-  <section id="rituals" class="section">
-    <div class="section-kicker mono">Designed for Daily Anticipation</div>
-    <h2 class="serif">Three quiet rituals. Zero clutter.</h2>
-    <p class="section-sub">
-      No noisy feeds, no dying pets, and zero iCloud storage required. Open the app straight into calm, sunlit phosphor water.
-    </p>
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-tag mono">01 · ONE-TAP WIDGET</span>
-        <h3>Feed &amp; Bloom Together</h3>
-        <p>Tap anywhere on the water to feed your koi—or tap <strong>Feed</strong> straight from your Home Screen widget. Visiting together blooms new lotuses and speeds up fry maturity.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag mono" style="color:var(--petal); background:rgba(255,179,198,0.14);">02 · FLOATING PETALS</span>
-        <h3>Leave a Glowing Note</h3>
-        <p>Drop a 1-line note onto the pond as a floating lotus petal. It drifts on your partner's widget and pond until they tap it, dissolving into golden ripples and food.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag mono" style="color:var(--amber); background:rgba(245,184,65,0.14);">03 · ONE PAYS, BOTH PRO</span>
-        <h3>Yin-Yang Co-Hatching</h3>
-        <p>Pair two koi to watch them spiral at the sunlit surface and drop a glowing egg. Co-hatch it together to hunt translucent <strong>Glass</strong>, rainbow <strong>Chroma</strong>, and <strong>Reversed Tarot</strong> variants.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="sets" class="section">
-    <div class="section-kicker mono">11,520+ Procedural Combinations</div>
-    <h2 class="serif">Complete iconic KoiDex Sets.</h2>
-    <p class="section-sub">
-      Click any set below to load it live into the iPhone pond above. Every fish is computed from 24 Base Colors × 16 Secondary Accents × 30+ Patterns.
-    </p>
-    <div class="sets-grid">
-      <div class="set-card" data-jump-set="showstoppers">
-        <div class="swatch-bar" style="background: linear-gradient(90deg, #e63946, #ffd166, #00f5d4, #ff5ca8);"></div>
-        <h3>Showstoppers</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:6px;">Kitsune Mask, Kintsugi Kiln, Abyssal Biolume, Glass Chroma, and Skeletos.</p>
-      </div>
-      <div class="set-card" data-jump-set="zodiac">
-        <div class="swatch-bar" style="background: linear-gradient(90deg, #a10000, #e0a800, #009e6d, #0066cc, #7b2cbf, #c91878);"></div>
-        <h3>Zodiac Hemospectrum</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:6px;">All 12 signs in ascending color order with seasonal spawn boosts and birth-sign pairing.</p>
-      </div>
-      <div class="set-card" data-jump-set="tarot">
-        <div class="swatch-bar" style="background: linear-gradient(90deg, #141130, #ffd166, #e2ecf5, #e63946);"></div>
-        <h3>Major Arcana Tarot</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:6px;">All 22 Arcana with rare Reversed shadow variants and daily fortune visitor koi.</p>
-      </div>
-      <div class="set-card" data-jump-set="craft">
-        <div class="swatch-bar" style="background: linear-gradient(90deg, #132c4a, #38bdf8, #ff9f1c, #ffb3c6);"></div>
-        <h3>Japanese Craft</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:6px;">Seigaiha ocean waves, Vitrail stained glass, Yokocho Lantern, Sakura Ukiyo, and Tora.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="mono">© 2026 KoiKoi · Built for iOS 17+</div>
-    <div>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
-      <a href="support.html#contact">Support</a>
-    </div>
-  </footer>
+  </div>
 
   <script>
-    const frame = document.getElementById('pond-frame');
-    const statusEl = document.getElementById('live-status');
-    let curSetLabel = 'Showstoppers';
-    let curTimeLabel = 'Morning Sun';
-    let renderModes = ['matrix', 'ascii', 'braille', 'pixel'];
-    let modeIdx = 0;
-
-    function bridge() {
+    const frame = document.getElementById('pond');
+    const bridge = () => {
       try { return frame.contentWindow && frame.contentWindow.KoiBridge; }
       catch { return null; }
-    }
-    function updateStatus() {
-      statusEl.textContent = `${curSetLabel} · ${curTimeLabel}`;
-    }
-
-    function selectSet(setKey, label) {
-      curSetLabel = label;
-      updateStatus();
-      document.querySelectorAll('#set-chips .chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.set === setKey);
-      });
-      bridge()?.setKoiSet(setKey);
-    }
-
-    document.querySelectorAll('#set-chips .chip').forEach(btn => {
-      btn.addEventListener('click', () => selectSet(btn.dataset.set, btn.textContent.trim()));
-    });
-    document.querySelectorAll('.set-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const key = card.dataset.jumpSet;
-        const label = card.querySelector('h3').textContent;
-        selectSet(key, label);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    document.querySelectorAll('#time-chips .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        curTimeLabel = btn.textContent.trim();
-        updateStatus();
-        document.querySelectorAll('#time-chips .chip').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        bridge()?.setTimeOfDay(Number(btn.dataset.hour));
-        bridge()?.setWaterTint(btn.dataset.tint);
-      });
-    });
-
-    const doBreed = () => bridge()?.triggerBreed();
-    const doFeed = () => {
-      bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
-      bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
     };
-    document.getElementById('btn-breed').addEventListener('click', doBreed);
-    document.getElementById('btn-feed').addEventListener('click', doFeed);
-    document.getElementById('dock-breed').addEventListener('click', doBreed);
-    document.getElementById('dock-petal').addEventListener('click', doFeed);
-    document.getElementById('phone-petal').addEventListener('click', (e) => {
-      doFeed();
-      e.currentTarget.style.opacity = '0.35';
-      setTimeout(() => { e.currentTarget.style.opacity = '1'; }, 1600);
+
+    document.getElementById('sel-theme').addEventListener('change', (e) => {
+      const [tint, hour] = e.target.value.split('|');
+      bridge()?.setWaterTint(tint);
+      bridge()?.setTimeOfDay(Number(hour));
     });
-    document.getElementById('dock-dex').addEventListener('click', () => {
-      document.getElementById('sets').scrollIntoView({ behavior: 'smooth' });
+
+    document.getElementById('sel-set').addEventListener('change', (e) => {
+      bridge()?.setKoiSet(e.target.value);
     });
-    document.getElementById('dock-mode').addEventListener('click', () => {
-      modeIdx = (modeIdx + 1) % renderModes.length;
-      const m = renderModes[modeIdx];
-      bridge()?.setRenderMode(m);
-      document.getElementById('dock-mode').innerHTML = `<b>◫</b>${m.toUpperCase()}`;
+
+    document.getElementById('btn-feed').addEventListener('click', () => {
+      bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
+      bridge()?.scatterFood(0.35 + Math.random() * 0.3, 0.35 + Math.random() * 0.3);
+    });
+
+    document.getElementById('btn-breed').addEventListener('click', () => {
+      bridge()?.triggerBreed();
     });
   </script>
 </body>
