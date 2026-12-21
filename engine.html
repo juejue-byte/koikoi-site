@@ -5820,11 +5820,12 @@ const KOI_SETS = {
     makeCustomCoat('pisces', 'Pisces (Fuchsia)', 'seigaiha', '#2B0E24', '#E64980', '#FF9EBB', '#FFF0F6', '#4A183D', '#FAA2C1', '#170814', 1.0),
   ],
   tarot: [
-    makeCustomCoat('the-star', 'The Star', 'nebula', '#141130', '#FFD166', '#72EFDD', '#FFFFFF', '#241E52', '#FFD166', '#FFFFFF', 1.0),
-    makeCustomCoat('the-moon', 'The Moon', 'lunaris', '#0D1E2E', '#E2ECF5', '#74C0FC', '#FFFFFF', '#19354F', '#C5E3FA', '#09121C', 0.98),
-    makeCustomCoat('the-sun', 'The Sun', 'sunburst', '#5C161E', '#FFB703', '#FFF3B0', '#FFFFFF', '#8C2328', '#FFD166', '#1A0A0C', 1.0),
-    makeCustomCoat('the-lovers', 'The Lovers', 'dimidius', '#FAF6F0', '#E63946', '#FFD166', '#FFFFFF', '#F5DCE0', '#E63946', '#161418', 1.0),
-    makeCustomCoat('death-arcana', 'Death (Skeletos)', 'skeletos', '#12141A', '#F8FAFC', '#C084FC', '#FFFFFF', '#222633', '#E9D5FF', '#C084FC', 0.98),
+    // Isaac-inspired dusty parchment, tarnished gold, slate blue & charcoal-ink palettes
+    makeCustomCoat('the-fool', '0 · The Fool', 'chevron', '#E4DEC8', '#6B8278', '#232128', '#F6F2E4', '#CFC8B0', '#6B8278', '#1A181E', 0.92),
+    makeCustomCoat('the-lovers', 'VI · The Lovers', 'dimidius', '#E6D6D2', '#C85A6A', '#D9B64E', '#F8ECE8', '#D4B8B4', '#C85A6A', '#232128', 0.95),
+    makeCustomCoat('death-arcana', 'XIII · Death', 'skeletos', '#26242C', '#D8D4DF', '#8E88A8', '#F2EFF7', '#3E3B4A', '#B8B2CC', '#141218', 0.96),
+    makeCustomCoat('the-star', 'XVII · The Star', 'nebula', '#4E678A', '#E2C86B', '#C9BFE0', '#F5EFC4', '#394D69', '#E2C86B', '#1C2433', 0.98),
+    makeCustomCoat('the-sun', 'XIX · The Sun', 'sunburst', '#E8DFB8', '#D49A3A', '#B84A4A', '#FFF8DC', '#D4C89A', '#D49A3A', '#231D16', 1.0),
   ],
   craft: [
     makeCustomCoat('seigaiha', 'Seigaiha Wave', 'seigaiha', '#132C4A', '#E0F2FE', '#38BDF8', '#FFFFFF', '#1E436E', '#BAE6FD', '#091524', 0.96),
@@ -9016,6 +9017,22 @@ function mount(container, options = {}) {
       };
       addRipple(mating.cx, mating.cy, 0.24, 0.85);
       return true;
+    },
+    captureSnapshot(size = 360) {
+      try {
+        const out = document.createElement('canvas');
+        out.width = size;
+        out.height = size;
+        const octx = out.getContext('2d');
+        const sw = canvas.width, sh = canvas.height;
+        const side = Math.min(sw, sh);
+        const sx = Math.floor((sw - side) * 0.5);
+        const sy = Math.floor((sh - side) * 0.5);
+        octx.drawImage(canvas, sx, sy, side, side, 0, 0, size, size);
+        return out.toDataURL('image/png').replace(/^data:image\/png;base64,/, '');
+      } catch (_) {
+        return '';
+      }
     },
     getKoiAt(nx, ny) {
       const x = Number(nx), y = Number(ny);
