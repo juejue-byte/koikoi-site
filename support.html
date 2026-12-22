@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — KoiKoi</title>
+  <title>Support — Koiwaii</title>
   <style>
     :root { --bg:#050f0d; --card:rgba(14,29,25,0.86); --hairline:rgba(156,220,188,0.16); --ink:#eef8f3; --muted:#9ab5aa; --jade:#5ea87a; --amber:#f5b841; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,8 +33,8 @@
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="index.html">← Back to KoiKoi</a>
-    <h1>KoiKoi Support</h1>
+    <a class="back" href="index.html">← Back to Koiwaii</a>
+    <h1>Koiwaii Support</h1>
     <p class="sub">Need help with Solo mode, pairing a shared pond with a 6-character code, restoring a Shared Pond Pass, or reporting a bug? Send us a message below.</p>
 
     <div class="card faq">
@@ -43,15 +43,15 @@
       <p><strong>How does Couples pairing work?</strong><br/>Create a shared pond to get a 6-character Share Code, or enter your partner's code to join in seconds. Co-decorate, share 1-tap moods, drop floating petal notes, and co-hatch eggs together with zero iCloud storage needed.</p>
       <p><strong>What does the Home Screen widget show?</strong><br/>It is a Pure Minimal Art Frame (zero text, zero buttons) showing a cropped snapshot of your pond that shifts gently with your iPhone's local clock.</p>
       <p><strong>How does Shared Pond Pass ("One Pays, Both Unlock") work? Do Sync Pearls expire?</strong><br/>When either partner subscribes to the Shared Pond Pass (Monthly, Yearly, or Lifetime), Pro unlocks automatically for both people in that shared pond. Optional Sync Pearls never expire.</p>
-      <p><strong>How do I restore purchases, cancel a subscription, or delete my data?</strong><br/>Tap <em>Pond → Partner → Restore Purchases</em> inside KoiKoi, or manage billing in <a href="https://apps.apple.com/account/subscriptions">Apple Account Settings</a>. To delete synced account data or reset local data, use <em>Pond → Partner → Delete Account Permanently</em> or <em>Reset All Local Data</em>.</p>
+      <p><strong>How do I restore purchases, cancel a subscription, or delete my data?</strong><br/>Tap <em>Pond → Partner → Restore Purchases</em> inside Koiwaii, or manage billing in <a href="https://apps.apple.com/account/subscriptions">Apple Account Settings</a>. To delete synced account data or reset local data, use <em>Pond → Partner → Delete Account Permanently</em> or <em>Reset All Local Data</em>.</p>
     </div>
 
     <div class="card" id="contact">
       <h2>Contact Support</h2>
       <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
-        <input type="hidden" name="from_name" value="KoiKoi Support" />
-        <input type="hidden" name="app" value="KoiKoi (iOS)" />
+        <input type="hidden" name="from_name" value="Koiwaii Support" />
+        <input type="hidden" name="app" value="Koiwaii (iOS)" />
         <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <label for="email">Your Email (so we can reply)</label>
@@ -87,7 +87,7 @@
       const data = new FormData(form);
       const topic = data.get('topic') || 'General';
       const summary = data.get('summary') || 'Support';
-      data.append('subject', `[KoiKoi] ${topic}: ${summary}`);
+      data.append('subject', `[Koiwaii] ${topic}: ${summary}`);
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
