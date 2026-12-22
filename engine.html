@@ -4351,7 +4351,7 @@ function normalizeRenderMode(mode) {
 function normalizeKoiCount(val) {
   if (val === null || val === undefined || (typeof val === 'string' && val.trim() === '')) return 3;
   const raw = Number(val);
-  return Number.isFinite(raw) ? clamp(Math.round(raw), 1, 6) : 3;
+  return Number.isFinite(raw) ? clamp(Math.round(raw), 1, 12) : 3;
 }
 
 const COLOR_KEYS = [
@@ -5339,6 +5339,8 @@ function mount(container, options = {}) {
       clampByte(body[2] * 0.88 + 18),
     ];
     const patternGene = resolvePatternGene(entry.pattern, baseCoat.patternGene);
+    const isGlass = Boolean(entry.isGlass || baseCoat.isGlass || String(entry.baseColor || '').toLowerCase() === 'glass');
+    const isChroma = Boolean(entry.isChroma || baseCoat.isChroma || String(entry.secondaryColor || '').toLowerCase() === 'chroma');
     return {
       ...baseCoat,
       name: String(entry.coatKey || entry.pattern || baseCoat.name || 'custom').toLowerCase(),
@@ -5350,6 +5352,8 @@ function mount(container, options = {}) {
       fin,
       finTip: patch,
       isReversedVariant: Boolean(entry.isReversedVariant),
+      isGlass,
+      isChroma,
     };
   }
 
@@ -5470,12 +5474,12 @@ function mount(container, options = {}) {
       cols = isPreview ? clamp(Math.round(targetDensity * 0.72), 92, 138) : Math.round(targetDensity);
       rows = Math.max(48, Math.round(cols / aspect));
     } else {
-      // Portrait / mobile frame — guarantee >= 116 cols at default density 184
+      // Portrait / mobile frame — higher density (>= 128 cols) so up to 12 koi fit comfortably without scrolling
       cols = isPreview
-        ? clamp(Math.round(targetDensity * 0.56), 72, 108)
-        : clamp(Math.round(targetDensity * 0.65), 96, 148);
-      if (!isPreview && targetDensity >= 176 && cols < 116) cols = 116;
-      rows = Math.max(96, Math.round(cols / aspect));
+        ? clamp(Math.round(targetDensity * 0.58), 76, 112)
+        : clamp(Math.round(targetDensity * 0.74), 108, 168);
+      if (!isPreview && targetDensity >= 176 && cols < 128) cols = 128;
+      rows = Math.max(108, Math.round(cols / aspect));
     }
 
     const maxCells = isPreview ? 14000 : 48000;
@@ -5793,7 +5797,7 @@ function mount(container, options = {}) {
       });
     }
 
-    const padScale = aspect < 0.75 ? 1.12 : 1.0;
+    const padScale = aspect < 0.75 ? 0.68 : 0.78;
     pads = padAnchors.map((pd, i) => {
       const bx = clamp(pd.x + padRng.range(-0.022, 0.022), 0.02, 0.98);
       const by = clamp(pd.y + padRng.range(-0.022, 0.022), 0.04, 0.96);
@@ -6964,6 +6968,34 @@ function mount(container, options = {}) {
               }
             }
 
+            // Visible Chroma mutation pass (animated iridescent prism shimmer on any pattern)
+            if (coat.isChroma && pg !== 'glassChroma') {
+              const prism = hslToRgbArr(t * 95 + frac * 240 + lat * 65 + pHash1 * 360, 0.92, 0.62);
+              const prismMix = distNorm > 0.50 ? 0.62 : 0.34;
+              cr = lerp(cr, prism[0], prismMix);
+              cg = lerp(cg, prism[1], prismMix);
+              cb = lerp(cb, prism[2], prismMix);
+              extraGlow = Math.max(extraGlow, 0.48);
+            }
+
+            // Visible Glass mutation pass (translucent water-blended crystal body + ice-white rim on any pattern)
+            if (coat.isGlass && pg !== 'glassChroma') {
+              if (distNorm > 0.64) {
+                const rim = smoothstep(0.64, 0.98, distNorm);
+                cr = lerp(cr, 226, rim * 0.78);
+                cg = lerp(cg, 250, rim * 0.82);
+                cb = lerp(cb, 255, rim * 0.88);
+                extraGlow = Math.max(extraGlow, rim * 0.74);
+              } else {
+                const waterR = lerp(mid[0], causticC[0], 0.45);
+                const waterG = lerp(mid[1], causticC[1], 0.45);
+                const waterB = lerp(mid[2], causticC[2], 0.45);
+                cr = lerp(cr, waterR, 0.48);
+                cg = lerp(cg, waterG, 0.48);
+                cb = lerp(cb, waterB, 0.48);
+              }
+            }
+
             // Cylindrical directional sunlight shading + dorsal ridge sheen
             const nwx = node.nx * lat;
             const nwy = node.ny * lat;
@@ -7559,7 +7591,7 @@ function mount(container, options = {}) {
     }
 
     // --- LAYER 8: Clustered Hanging Weeping Willow Fronds ---
-    if (params.showWillow) {
+    if (params.showWillow && cssW > 500) {
       const windAmt = Number(params.wind) || 0.85;
       const wDark = pal.willowDark;
       const wLit = pal.willowLit;
@@ -8347,9 +8379,10 @@ function mount(container, options = {}) {
         existingById.set(String(k.rosterId ?? k.id), k);
       }
       const aspect = cssW / cssH;
-      const portraitBoost = aspect < 0.75 ? 1.18 : 1.0;
+      const limit = Math.min(parsed.length, 12);
+      const crowdScale = limit <= 4 ? 1.0 : lerp(1.0, 0.68, clamp((limit - 4) / 8, 0, 1));
+      const portraitBoost = (aspect < 0.75 ? 1.12 : 1.0) * crowdScale;
       const nextKois = [];
-      const limit = Math.min(parsed.length, 6);
       for (let i = 0; i < limit; i++) {
         const entry = parsed[i];
         if (!entry || typeof entry !== 'object') continue;
@@ -8370,9 +8403,9 @@ function mount(container, options = {}) {
           prev.isReversedVariant = isRev;
           prev.growthProgress = growth;
           prev.isFry = growth < 0.85;
-          const gScale = lerp(0.54, 1.0, growth);
+          const gScale = lerp(0.54, 1.0, growth) * crowdScale;
           prev.len = (prev.baseLen || prev.len) * gScale;
-          prev.width = (prev.baseWidth || prev.width) * lerp(0.58, 1.0, growth);
+          prev.width = (prev.baseWidth || prev.width) * lerp(0.58, 1.0, growth) * crowdScale;
           prev.segDist = prev.len / (prev.segCount - 1);
           nextKois.push(prev);
         } else {
@@ -8386,7 +8419,7 @@ function mount(container, options = {}) {
         }
       }
       kois = nextKois;
-      params.koiCount = clamp(kois.length || 1, 1, 6);
+      params.koiCount = clamp(kois.length || 1, 1, 12);
       updateSeedRecipe();
       dirty = true;
       flushIfPaused();
