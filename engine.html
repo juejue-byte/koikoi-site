@@ -7441,55 +7441,79 @@ function mount(container, options = {}) {
         const zDec = 4.15 + dIdx * 0.02;
 
         if (dec.type === 'lantern') {
-          // Stone toro lantern with warm flickering amber glow (intensifies at Dusk / Blue Hour)
-          const flicker = 0.86 + 0.14 * Math.sin(t * 7.2 + dec.phase) * Math.cos(t * 3.1 + dec.phase * 0.7);
-          const glowAmt = lerp(0.45, 1.35, nightFactor) * flicker;
-          stampSoftShadow(dec.x - sdx * 0.012, dec.y + 0.014, 0.036, zDec - 0.4, 0.36, aspect);
+          // Tiered Kyoto stone toro lantern with curved eaves, warm flickering flame & shimmering water reflection
+          const flicker = 0.88 + 0.12 * Math.sin(t * 6.8 + dec.phase) * Math.cos(t * 2.9 + dec.phase * 0.7);
+          const glowAmt = lerp(0.55, 1.45, nightFactor) * flicker;
+          stampSoftShadow(dec.x - sdx * 0.014, dec.y + 0.016, 0.044, zDec - 0.4, 0.40, aspect);
 
-          // Warm amber water-surface lantern halo
-          const haloR = Math.round(lerp(5, 9, nightFactor));
-          for (let dj = -haloR; dj <= haloR; dj++) {
+          // Warm amber water-surface lantern halo + rippling downward water reflection
+          const haloR = Math.round(lerp(7, 12, nightFactor));
+          for (let dj = -haloR; dj <= haloR + 5; dj++) {
             for (let di = -haloR; di <= haloR; di++) {
               const xI = cx + di, yJ = cy + dj;
               if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
               const dist = Math.hypot(di, dj);
-              if (dist > haloR || dist < 1.5) continue;
-              const fall = Math.pow(1 - dist / haloR, 1.8) * (0.28 + 0.42 * nightFactor) * flicker;
-              blendCell(yJ * cols + xI, zDec - 0.15, L_DECOR, 255, 182, 82, fall, -1, fall * 0.9);
+              if (dist <= haloR && dist >= 1.6) {
+                const fall = Math.pow(1 - dist / haloR, 1.7) * (0.30 + 0.48 * nightFactor) * flicker;
+                blendCell(yJ * cols + xI, zDec - 0.16, L_DECOR, 255, 186, 86, fall, -1, fall * 0.95);
+              }
+              // Shimmering vertical water reflection column beneath the lantern
+              if (dj >= 4 && dj <= 11 && Math.abs(di) <= 3) {
+                const waveShift = Math.sin(t * 3.8 + dj * 0.9 + dec.phase) * 0.9;
+                const rx = Math.abs(di - waveShift);
+                if (rx < 2.2) {
+                  const refAlpha = (1 - (dj - 4) / 8) * (1 - rx / 2.2) * (0.32 + 0.42 * nightFactor) * flicker;
+                  blendCell(yJ * cols + xI, zDec - 0.12, L_DECOR, 255, 204, 112, refAlpha, -1, refAlpha * 1.1);
+                }
+              }
             }
           }
 
-          // Pixel-art stone toro silhouette (pedestal, glowing firebox, eaves roof)
-          for (let dj = -3; dj <= 3; dj++) {
-            for (let di = -2; di <= 2; di++) {
-              const xI = cx + di, yJ = cy + dj;
-              if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
-              const idx = yJ * cols + xI;
-              if (dj === -3 && Math.abs(di) <= 1) {
-                plotCell(idx, zDec + 0.22, L_DECOR, 146, 154, 148, G_HEAVY, 96, 104, 100, 0.9, 0.06);
-              } else if (dj === -2) {
-                plotCell(idx, zDec + 0.20, L_DECOR, 132, 140, 136, G_FULL, 88, 96, 92, 0.88, 0.05);
-              } else if (dj === -1 || dj === 0) {
-                if (Math.abs(di) <= 1) {
-                  // Glowing amber paper firebox
-                  const r = clampByte(255 * flicker);
-                  const g = clampByte(lerp(178, 224, nightFactor) * flicker);
-                  const b = clampByte(lerp(82, 132, nightFactor) * flicker);
-                  plotCell(idx, zDec + 0.26, L_DECOR, r, g, b, G_FULL, 255, 152, 54, 1.0, glowAmt);
-                }
-              } else if (dj === 1 && Math.abs(di) <= 1) {
-                plotCell(idx, zDec + 0.16, L_DECOR, 114, 122, 118, G_HEAVY, 78, 86, 82, 0.84, 0.04);
-              } else if (dj === 2 && Math.abs(di) <= 1) {
-                plotCell(idx, zDec + 0.14, L_DECOR, 102, 114, 102, G_MED, 68, 78, 72, 0.80, 0.02);
-              } else if (dj === 3 && Math.abs(di) <= 2) {
-                plotCell(idx, zDec + 0.10, L_DECOR, 92, 108, 92, G_HEAVY, 60, 72, 64, 0.78, 0);
+          // Detailed 9x11 pixel-art Kyoto stone toro (hoju finial, curved pagoda eaves, glowing firebox, mossy base)
+          const toroRows = [
+            { dj: -5, spans: [[0, 0, 178, 186, 174, G_MED]] }, // finial jewel
+            { dj: -4, spans: [[-2, 2, 152, 162, 154, G_HEAVY]] }, // upper roof
+            { dj: -3, spans: [[-4, 4, 134, 146, 138, G_FULL]] }, // curved pagoda eaves
+            { dj: -2, spans: [[-2, -2, 112, 120, 116, G_HEAVY], [-1, 1, 255, 224, 138, G_FULL], [2, 2, 112, 120, 116, G_HEAVY]] },
+            { dj: -1, spans: [[-2, -2, 116, 124, 120, G_HEAVY], [-1, 1, 255, 198, 92, G_FULL], [2, 2, 116, 124, 120, G_HEAVY]] },
+            { dj:  0, spans: [[-2, -2, 108, 118, 112, G_HEAVY], [-1, 1, 255, 172, 68, G_FULL], [2, 2, 108, 118, 112, G_HEAVY]] },
+            { dj:  1, spans: [[-3, 3, 126, 136, 128, G_FULL]] }, // firebox sill
+            { dj:  2, spans: [[-1, 1, 112, 124, 114, G_HEAVY]] }, // stone pillar
+            { dj:  3, spans: [[-2, 2, 96, 114, 98, G_HEAVY]] }, // mossy base
+            { dj:  4, spans: [[-3, 3, 76, 102, 82, G_MED]] }, // water pedestal
+          ];
+          for (let tr = 0; tr < toroRows.length; tr++) {
+            const rowSpec = toroRows[tr];
+            const yJ = cy + rowSpec.dj;
+            if (yJ < 0 || yJ >= rows) continue;
+            for (let sp = 0; sp < rowSpec.spans.length; sp++) {
+              const [x0, x1, cr, cg, cb, glyph] = rowSpec.spans[sp];
+              const isFlame = cr === 255 && cg > 150;
+              for (let di = x0; di <= x1; di++) {
+                const xI = cx + di;
+                if (xI < 0 || xI >= cols) continue;
+                const r = isFlame ? clampByte(cr * flicker) : cr;
+                const g = isFlame ? clampByte(cg * flicker) : cg;
+                const b = isFlame ? clampByte(cb * flicker) : cb;
+                plotCell(
+                  yJ * cols + xI,
+                  zDec + (isFlame ? 0.28 : 0.20),
+                  L_DECOR,
+                  r, g, b, glyph,
+                  isFlame ? 255 : r * 0.72,
+                  isFlame ? 158 : g * 0.74,
+                  isFlame ? 58 : b * 0.72,
+                  isFlame ? 1.0 : 0.90,
+                  isFlame ? glowAmt : 0.05
+                );
               }
             }
           }
         } else if (dec.type === 'lotus') {
-          // Co-placed blooming lotus pad + blossom
-          const bob = Math.sin(t * 1.4 + dec.phase) * 0.004;
-          const padR = 0.046;
+          // Layered blooming lotus pad with radial veins, dew beads, 8-petal coral blossom & golden core
+          const bob = Math.sin(t * 1.35 + dec.phase) * 0.004;
+          const padR = 0.052;
+          stampSoftShadow(dec.x - sdx * 0.010, dec.y + bob + 0.012, padR * 1.06, zDec - 0.35, 0.32, aspect);
           const minI = Math.max(0, Math.floor((dec.x - padR * 1.2) * cols));
           const maxI = Math.min(cols - 1, Math.ceil((dec.x + padR * 1.2) * cols));
           const minJ = Math.max(0, Math.floor((dec.y + bob - padR * aspect * 1.2) * rows));
@@ -7506,45 +7530,50 @@ function mount(container, options = {}) {
               const ang = Math.atan2(dy, dx) + dec.phase;
               const rf = dist / padR;
               const idx = j * cols + i;
-              if (rf < 0.52) {
-                const petalEnv = 0.24 + 0.28 * Math.abs(Math.cos(ang * 4.0));
-                if (rf < 0.14) {
-                  plotCell(idx, zDec + 0.30, L_DECOR, lpDec.stamen[0], lpDec.stamen[1], lpDec.stamen[2], G_FULL, 220, 185, 65, 1.0, 0.85);
-                } else if (rf < petalEnv) {
-                  const ptMix = clamp((rf - 0.14) / (petalEnv - 0.14 || 0.1), 0, 1);
+              if (rf < 0.56) {
+                const outerEnv = 0.28 + 0.26 * Math.abs(Math.cos(ang * 4.0));
+                const innerEnv = 0.18 + 0.16 * Math.abs(Math.cos(ang * 4.0 + Math.PI * 0.25));
+                if (rf < 0.13) {
+                  plotCell(idx, zDec + 0.34, L_DECOR, 255, 226, 118, G_FULL, 232, 184, 58, 1.0, 0.92);
+                } else if (rf < innerEnv) {
+                  plotCell(idx, zDec + 0.29, L_DECOR, lpDec.tip[0], lpDec.tip[1], lpDec.tip[2], G_FULL, lpDec.mid[0], lpDec.mid[1], lpDec.mid[2], 0.98, 0.58);
+                } else if (rf < outerEnv) {
+                  const ptMix = clamp((rf - 0.14) / (outerEnv - 0.14 || 0.1), 0, 1);
                   const pr = lerp(lpDec.mid[0], lpDec.tip[0], ptMix);
                   const pgC = lerp(lpDec.mid[1], lpDec.tip[1], ptMix);
                   const pb = lerp(lpDec.mid[2], lpDec.tip[2], ptMix);
-                  plotCell(idx, zDec + 0.24, L_DECOR, pr, pgC, pb, G_FULL, pr * 0.85, pgC * 0.82, pb * 0.85, 0.96, 0.48 * ptMix);
+                  plotCell(idx, zDec + 0.24, L_DECOR, pr, pgC, pb, G_FULL, pr * 0.84, pgC * 0.82, pb * 0.85, 0.95, 0.45 * ptMix);
                 } else {
-                  plotCell(idx, zDec + 0.08, L_DECOR, pal.padRim[0], pal.padRim[1], pal.padRim[2], G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.88, 0.04);
+                  const vein = Math.abs(Math.sin(ang * 7.0)) > 0.92 ? 1.16 : 1.0;
+                  plotCell(idx, zDec + 0.08, L_DECOR, clampByte(pal.padRim[0] * vein), clampByte(pal.padRim[1] * vein), clampByte(pal.padRim[2] * vein), G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.88, 0.05);
                 }
               } else {
                 const angDiff = Math.abs(wrapAngle(ang - 0.6));
-                if (angDiff < 0.22) continue;
-                const lr = lerp(pal.padDark[0], pal.padRim[0], rf);
-                const lg = lerp(pal.padDark[1], pal.padRim[1], rf);
-                const lb = lerp(pal.padDark[2], pal.padRim[2], rf);
-                plotCell(idx, zDec + 0.05, L_DECOR, lr, lg, lb, G_HEAVY, lr * 0.78, lg * 0.78, lb * 0.78, 0.84, 0.02);
+                if (angDiff < 0.24) continue;
+                const vein = Math.abs(Math.sin(ang * 7.0)) > 0.92 ? 1.18 : 1.0;
+                const lr = clampByte(lerp(pal.padDark[0], pal.padRim[0], rf) * vein);
+                const lg = clampByte(lerp(pal.padDark[1], pal.padRim[1], rf) * vein);
+                const lb = clampByte(lerp(pal.padDark[2], pal.padRim[2], rf) * vein);
+                plotCell(idx, zDec + 0.05, L_DECOR, lr, lg, lb, rf > 0.88 ? G_FULL : G_HEAVY, lr * 0.76, lg * 0.76, lb * 0.76, 0.86, 0.03);
               }
             }
           }
         } else if (dec.type === 'stone') {
-          // Cluster of 3 mossy stepping stones
+          // Layered Kyoto mossy stepping stones with wet waterline shimmer
           const stones = [
-            { ox: 0, oy: 0, rx: 0.032, ry: 0.024 },
-            { ox: 0.030, oy: -0.016, rx: 0.021, ry: 0.017 },
-            { ox: -0.026, oy: 0.018, rx: 0.018, ry: 0.014 },
+            { ox: 0, oy: 0, rx: 0.036, ry: 0.027 },
+            { ox: 0.033, oy: -0.017, rx: 0.024, ry: 0.019 },
+            { ox: -0.028, oy: 0.020, rx: 0.020, ry: 0.016 },
           ];
           for (let si = 0; si < stones.length; si++) {
             const st = stones[si];
             const sxC = dec.x + st.ox;
             const syC = dec.y + st.oy * aspect;
-            stampSoftShadow(sxC - sdx * 0.01, syC + 0.008, st.rx * 1.12, zDec - 0.35, 0.34, aspect);
-            const minI = Math.max(0, Math.floor((sxC - st.rx * 1.15) * cols));
-            const maxI = Math.min(cols - 1, Math.ceil((sxC + st.rx * 1.15) * cols));
-            const minJ = Math.max(0, Math.floor((syC - st.ry * aspect * 1.15) * rows));
-            const maxJ = Math.min(rows - 1, Math.ceil((syC + st.ry * aspect * 1.15) * rows));
+            stampSoftShadow(sxC - sdx * 0.012, syC + 0.010, st.rx * 1.16, zDec - 0.35, 0.38, aspect);
+            const minI = Math.max(0, Math.floor((sxC - st.rx * 1.2) * cols));
+            const maxI = Math.min(cols - 1, Math.ceil((sxC + st.rx * 1.2) * cols));
+            const minJ = Math.max(0, Math.floor((syC - st.ry * aspect * 1.2) * rows));
+            const maxJ = Math.min(rows - 1, Math.ceil((syC + st.ry * aspect * 1.2) * rows));
             for (let j = minJ; j <= maxJ; j++) {
               const py = (j + 0.5) * invRows;
               for (let i = minI; i <= maxI; i++) {
@@ -7552,42 +7581,58 @@ function mount(container, options = {}) {
                 const nx = (px - sxC) / st.rx;
                 const ny = ((py - syC) / aspect) / st.ry;
                 const d2 = nx * nx + ny * ny;
-                if (d2 > 1.0) continue;
+                if (d2 > 1.08) continue;
                 const idx = j * cols + i;
-                const lit = clamp(0.55 - ny * 0.28 + nx * 0.18, 0.25, 1.0);
-                const isMoss = ny < -0.25 && Math.sin(nx * 5.0 + dec.phase + si) > 0.2;
-                const r = isMoss ? lerp(54, 98, lit) : lerp(78, 138, lit);
-                const g = isMoss ? lerp(98, 154, lit) : lerp(84, 142, lit);
-                const b = isMoss ? lerp(58, 92, lit) : lerp(82, 134, lit);
-                plotCell(idx, zDec + 0.12 - si * 0.02, L_DECOR, r, g, b, d2 < 0.65 ? G_FULL : G_HEAVY, r * 0.78, g * 0.78, b * 0.78, 0.88, 0.03);
+                if (d2 > 0.94) {
+                  // Wet waterline shimmer ring
+                  const rimPulse = 0.24 + 0.14 * Math.sin(t * 2.2 + nx * 3.0 + dec.phase);
+                  blendCell(idx, zDec + 0.03, L_DECOR, 152, 224, 214, rimPulse, -1, rimPulse * 0.5);
+                  continue;
+                }
+                const lit = clamp(0.62 - ny * 0.32 + nx * 0.18, 0.24, 1.0);
+                const isMoss = ny < -0.18 && Math.sin(nx * 5.2 + dec.phase + si) > 0.12;
+                const r = isMoss ? lerp(48, 108, lit) : lerp(74, 152, lit);
+                const g = isMoss ? lerp(104, 174, lit) : lerp(82, 158, lit);
+                const b = isMoss ? lerp(56, 98, lit) : lerp(82, 150, lit);
+                plotCell(idx, zDec + 0.14 - si * 0.02, L_DECOR, r, g, b, d2 < 0.68 ? G_FULL : G_HEAVY, r * 0.76, g * 0.78, b * 0.78, 0.90, 0.05);
               }
             }
           }
         } else if (dec.type === 'frog') {
-          // Cute pixel-style sitting frog on a small lily pad
-          const bob = Math.sin(t * 2.0 + dec.phase) * 0.003;
+          // Charming 9x7 pixel-art Kyoto pond frog on a veined lily pad with blinking eyes & rosy cheeks
+          const bob = Math.sin(t * 1.9 + dec.phase) * 0.003;
           const fyC = Math.floor((dec.y + bob) * rows);
-          // Small lily pad seat
-          for (let dj = -3; dj <= 3; dj++) {
-            for (let di = -4; di <= 4; di++) {
+          const blinkPhase = (t + dec.phase * 1.7) % 4.6;
+          const isBlinking = blinkPhase > 4.42;
+          stampSoftShadow(dec.x - sdx * 0.010, dec.y + bob + 0.012, 0.044, zDec - 0.35, 0.32, aspect);
+
+          // Veined notched lily pad seat
+          for (let dj = -4; dj <= 4; dj++) {
+            for (let di = -5; di <= 5; di++) {
               const xI = cx + di, yJ = fyC + dj;
               if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
-              if ((di * di) / 16 + (dj * dj) / 9 > 1.0) continue;
-              plotCell(yJ * cols + xI, zDec + 0.04, L_DECOR, pal.padRim[0], pal.padRim[1], pal.padRim[2], G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.86, 0.03);
+              const e2 = (di * di) / 25 + (dj * dj) / 16;
+              if (e2 > 1.0) continue;
+              if (di > 2 && Math.abs(dj) <= 1) continue; // classic lily pad notch
+              const rim = e2 > 0.70 ? 1.12 : 1.0;
+              plotCell(yJ * cols + xI, zDec + 0.04, L_DECOR, clampByte(pal.padRim[0] * rim), clampByte(pal.padRim[1] * rim), clampByte(pal.padRim[2] * rim), G_HEAVY, pal.padDark[0], pal.padDark[1], pal.padDark[2], 0.88, 0.04);
             }
           }
-          // Cute green frog body, cream belly, bright eyes & rosy cheeks
+          // Detailed Kyoto frog pixel sprite
+          const eyeR = isBlinking ? 88 : 248, eyeG = isBlinking ? 168 : 255, eyeB = isBlinking ? 76 : 240;
           const frogPixels = [
-            [-1, -2, 118, 206, 98], [1, -2, 118, 206, 98], // eye bumps
-            [-1, -1, 245, 255, 240], [0, -1, 104, 196, 86], [1, -1, 245, 255, 240], // eyes + brow
-            [-2, 0, 244, 152, 168], [-1, 0, 112, 204, 92], [0, 0, 126, 214, 102], [1, 0, 112, 204, 92], [2, 0, 244, 152, 168], // rosy cheeks + face
-            [-2, 1, 86, 174, 74], [-1, 1, 224, 240, 196], [0, 1, 234, 246, 208], [1, 1, 224, 240, 196], [2, 1, 86, 174, 74], // legs + cream belly
+            [-2, -3, 114, 206, 94], [2, -3, 114, 206, 94], // tall eye domes
+            [-2, -2, eyeR, eyeG, eyeB], [-1, -2, 116, 208, 96], [0, -2, 126, 218, 104], [1, -2, 116, 208, 96], [2, -2, eyeR, eyeG, eyeB],
+            [-3, -1, 104, 194, 86], [-2, -1, 248, 148, 166], [-1, -1, 122, 212, 98], [0, -1, 134, 224, 110], [1, -1, 122, 212, 98], [2, -1, 248, 148, 166], [3, -1, 104, 194, 86],
+            [-3,  0, 88, 178, 76], [-2, 0, 108, 198, 90], [-1, 0, 232, 246, 204], [0, 0, 244, 252, 218], [1, 0, 232, 246, 204], [2, 0, 108, 198, 90], [3, 0, 88, 178, 76],
+            [-3,  1, 76, 158, 66], [-2, 1, 88, 176, 76], [-1, 1, 224, 240, 194], [0, 1, 234, 246, 206], [1, 1, 224, 240, 194], [2, 1, 88, 176, 76], [3, 1, 76, 158, 66],
+            [-4,  2, 72, 148, 62], [-3, 2, 82, 164, 70], [3, 2, 82, 164, 70], [4, 2, 72, 148, 62], // tucked webbed feet
           ];
           for (let fp = 0; fp < frogPixels.length; fp++) {
             const [di, dj, fr, fg, fb] = frogPixels[fp];
             const xI = cx + di, yJ = fyC + dj;
             if (xI < 0 || xI >= cols || yJ < 0 || yJ >= rows) continue;
-            plotCell(yJ * cols + xI, zDec + 0.28, L_DECOR, fr, fg, fb, G_FULL, fr * 0.85, fg * 0.85, fb * 0.85, 0.98, 0.12);
+            plotCell(yJ * cols + xI, zDec + 0.28, L_DECOR, fr, fg, fb, G_FULL, fr * 0.84, fg * 0.86, fb * 0.84, 0.98, 0.14);
           }
         }
       }
